@@ -1,0 +1,36 @@
+======================================================================
+Substituto da afinidade de docking — 2WUU: N-miristoiltransferase (Leishmania donovani)  v3.70.0
+Dispositivo: CPU | núcleos de CPU: 2
+======================================================================
+195,355 linhas; 195,305 com afinidade válida (negativa) entram no treino.
+Featurizando (Morgan contagem + descritores)…
+   X = (195305, 2058), 195,305 moléculas.
+   68,128 arcabouços distintos.
+
+── Linha de base (só propriedades globais) ──
+   dobra 1/5: Spearman 0.718 (0s)
+   dobra 2/5: Spearman 0.648 (0s)
+   dobra 3/5: Spearman 0.657 (0s)
+   dobra 4/5: Spearman 0.685 (0s)
+   dobra 5/5: Spearman 0.689 (0s)
+   spearman 0.681 | pearson 0.693 | rmse 0.847 | mae 0.676 | r2 0.480
+
+── Rede densa (PyTorch) ──
+   dobra 1/5: Spearman 0.924 (204s)
+   dobra 2/5: Spearman 0.910 (171s)
+   dobra 3/5: Spearman 0.915 (184s)
+   dobra 4/5: Spearman 0.917 (180s)
+   dobra 5/5: Spearman 0.917 (184s)
+   spearman 0.917 | pearson 0.922 | rmse 0.455 | mae 0.346 | r2 0.850
+
+Melhor: Rede densa (PyTorch) (Spearman 0.917; ganho sobre a linha de base +0.236).
+Ajustando o melhor modelo em todos os dados e exportando…
+   round-trip: 200/200 previsões; média -7.56 kcal/mol.
+
+Concluído em 21.9 min. Saída: /home/claude/oof_retreino/resultados_afinidade_2WUU
+
+--STDERR--
+[03:26:37] WARNING: not removing hydrogen atom without neighbors
+[03:26:37] WARNING: not removing hydrogen atom without neighbors
+[03:28:07] WARNING: not removing hydrogen atom without neighbors
+[03:28:07] WARNING: not removing hydrogen atom without neighbors

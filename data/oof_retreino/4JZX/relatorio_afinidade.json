@@ -1,0 +1,28 @@
+{
+  "versao": "3.70.0",
+  "dispositivo": "cpu",
+  "melhor": "Rede densa (PyTorch)",
+  "metricas": {
+    "Linha de base (só propriedades globais)": {
+      "spearman": 0.6282000619921135,
+      "pearson": 0.5643763314405996,
+      "rmse": 0.9572550772732772,
+      "mae": 0.6770415315555558,
+      "r2": 0.31851971262326384
+    },
+    "Rede densa (PyTorch)": {
+      "spearman": 0.8853051643733422,
+      "pearson": 0.8786670830212474,
+      "rmse": 0.5538547373392062,
+      "mae": 0.37105861734895457,
+      "r2": 0.7718661706842805
+    }
+  },
+  "aviso": null,
+  "moleculas_treino": 195062,
+  "linhas_tabela": 195355,
+  "dobras": 5,
+  "validacao": "GroupKFold por arcabouço de Bemis-Murcko",
+  "segundos": 1312.8,
+  "ressalva": "Previsão do que o AutoDock Vina daria, não afinidade experimental."
+}

@@ -1,0 +1,30 @@
+{
+  "5USF": {
+    "disponivel": true,
+    "n": 194558,
+    "spearman_oof": 0.9032,
+    "spearman_meta": 0.9029,
+    "rmse_oof": 0.468
+  },
+  "2WUU": {
+    "disponivel": true,
+    "n": 195305,
+    "spearman_oof": 0.917,
+    "spearman_meta": 0.9168,
+    "rmse_oof": 0.455
+  },
+  "9N67": {
+    "disponivel": true,
+    "n": 168201,
+    "spearman_oof": 0.7963,
+    "spearman_meta": 0.797,
+    "rmse_oof": 1.122
+  },
+  "4JZX": {
+    "disponivel": true,
+    "n": 195062,
+    "spearman_oof": 0.8853,
+    "spearman_meta": 0.8858,
+    "rmse_oof": 0.554
+  }
+}

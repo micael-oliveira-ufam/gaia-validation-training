@@ -1,0 +1,36 @@
+======================================================================
+Substituto da afinidade de docking — 4JZX: farnesyl pyrophosphate synthase, FPPS (Leishmania major)  v3.70.0
+Dispositivo: CPU | núcleos de CPU: 2
+======================================================================
+195,355 linhas; 195,062 com afinidade válida (negativa) entram no treino.
+Featurizando (Morgan contagem + descritores)…
+   X = (195062, 2058), 195,062 moléculas.
+   68,028 arcabouços distintos.
+
+── Linha de base (só propriedades globais) ──
+   dobra 1/5: Spearman 0.670 (0s)
+   dobra 2/5: Spearman 0.608 (0s)
+   dobra 3/5: Spearman 0.610 (0s)
+   dobra 4/5: Spearman 0.624 (0s)
+   dobra 5/5: Spearman 0.623 (0s)
+   spearman 0.628 | pearson 0.564 | rmse 0.957 | mae 0.677 | r2 0.319
+
+── Rede densa (PyTorch) ──
+   dobra 1/5: Spearman 0.900 (205s)
+   dobra 2/5: Spearman 0.875 (179s)
+   dobra 3/5: Spearman 0.880 (185s)
+   dobra 4/5: Spearman 0.882 (182s)
+   dobra 5/5: Spearman 0.887 (181s)
+   spearman 0.885 | pearson 0.879 | rmse 0.554 | mae 0.371 | r2 0.772
+
+Melhor: Rede densa (PyTorch) (Spearman 0.885; ganho sobre a linha de base +0.257).
+Ajustando o melhor modelo em todos os dados e exportando…
+   round-trip: 200/200 previsões; média -7.41 kcal/mol.
+
+Concluído em 21.9 min. Saída: /home/claude/oof_retreino/resultados_afinidade_4JZX
+
+--STDERR--
+[03:04:43] WARNING: not removing hydrogen atom without neighbors
+[03:04:44] WARNING: not removing hydrogen atom without neighbors
+[03:06:15] WARNING: not removing hydrogen atom without neighbors
+[03:06:15] WARNING: not removing hydrogen atom without neighbors
