@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Se usar este código, cite o artigo e o DOI do Zenodo da versão usada."
+title: "GAIA: plataforma de descoberta de fármacos para triterpenos antileishmania"
+version: "3.100.1"
+date-released: "2026-12-05"
+license: "Apache-2.0"
+repository-code: "https://github.com/REPLACE-OWNER/gaia-validation-training"
+authors:
+  - family-names: "Souza"
+    given-names: "Douglas"
+    affiliation: "PPGIF, Universidade Federal do Amazonas"
+  - family-names: "Lima de Oliveira"
+    given-names: "Micael Davi"
+    affiliation: "Faculdade de Ciências Farmacêuticas, Universidade Federal do Amazonas"
+  - family-names: "Guilhon-Simplicio"
+    given-names: "Fernanda"
+    affiliation: "Universidade Federal do Amazonas"
+# DOI: ainda não existe. Criar a versão (release) no GitHub com a integração do
+# Zenodo ativa e colar aqui o DOI emitido (campo "doi:").
+#
+# A versão e a data acima têm de ser atualizadas a cada lançamento, junto com
+# VERSAO em backend/app/main.py: até a 3.98.1 este arquivo dizia 3.69.0
+# enquanto o código dizia 3.98.1, e quem citasse a plataforma citaria uma
+# versão que não era a que rodou. tools/conferir_versao.py confere os dois.

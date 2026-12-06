@@ -1,0 +1,53 @@
+{
+  "alvo": "N-miristoiltransferase (Leishmania donovani)",
+  "receptor": "2WUU",
+  "programa_docking": "AutoDock Vina",
+  "unidade": "kcal/mol (mais negativo = melhor)",
+  "versao_treino": "3.70.0",
+  "n_moleculas": 195305,
+  "enzima": "N-miristoiltransferase (Leishmania donovani)",
+  "aliases": [
+    "N-miristoiltransferase",
+    "N-myristoyltransferase",
+    "NMT",
+    "NMT Leishmania donovani",
+    "2WUU"
+  ],
+  "n_bits": 2048,
+  "raio": 2,
+  "descritores": [
+    "atomos_pesados",
+    "massa",
+    "logp",
+    "tpsa",
+    "doadores_h",
+    "aceitadores_h",
+    "ligacoes_rotaveis",
+    "aneis",
+    "aneis_aromaticos",
+    "fracao_csp3"
+  ],
+  "metricas_cv_arcabouco": {
+    "spearman": 0.9168435914488652,
+    "pearson": 0.921673903278079,
+    "rmse": 0.45554837576033896,
+    "mae": 0.3453610103578758,
+    "r2": 0.849412004678838
+  },
+  "linha_de_base": {
+    "spearman": 0.6885959673609007,
+    "pearson": 0.6996861486345745,
+    "rmse": 0.8387091622831875,
+    "mae": 0.6686903842652869,
+    "r2": 0.48956067980196505
+  },
+  "tipo": "mlp",
+  "n_entrada": 2058,
+  "ocultas": [
+    512,
+    256
+  ],
+  "dropout": 0.2,
+  "alvo_media": -8.388862620004609,
+  "alvo_dp": 1.1739222296382623
+}

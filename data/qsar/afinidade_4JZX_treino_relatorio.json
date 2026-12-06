@@ -1,0 +1,35 @@
+{
+  "versao": "3.70.0",
+  "dispositivo": "cuda",
+  "melhor": "Rede densa (PyTorch)",
+  "metricas": {
+    "Linha de base (só propriedades globais)": {
+      "spearman": 0.628187583658632,
+      "pearson": 0.5643598059213895,
+      "rmse": 0.9572681789706694,
+      "mae": 0.6770471024783915,
+      "r2": 0.31850105801423156
+    },
+    "XGBoost": {
+      "spearman": 0.8739534437829706,
+      "pearson": 0.8642265512847573,
+      "rmse": 0.5858319891893612,
+      "mae": 0.39613282972746255,
+      "r2": 0.7447627211384071
+    },
+    "Rede densa (PyTorch)": {
+      "spearman": 0.8858343035722844,
+      "pearson": 0.87928326113771,
+      "rmse": 0.5525511282928267,
+      "mae": 0.37063497393524464,
+      "r2": 0.7729388249790106
+    }
+  },
+  "aviso": null,
+  "moleculas_treino": 195062,
+  "linhas_tabela": 195355,
+  "dobras": 5,
+  "validacao": "GroupKFold por arcabouço de Bemis-Murcko",
+  "segundos": 531.0,
+  "ressalva": "Previsão do que o AutoDock Vina daria, não afinidade experimental."
+}

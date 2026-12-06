@@ -1,0 +1,28 @@
+{
+  "versao_orquestrador": "3.61.0",
+  "dispositivo_pedido": "auto",
+  "semente": 42,
+  "etapas": {
+    "afinidade": {
+      "codigo_saida": 0,
+      "segundos": 239.1,
+      "python": "/media/micael/Pesquisa/Doutorado (Douglas)/Plataforma GAIA/GAIA_v3_62_0/envs/.venvs/afinidade/bin/python",
+      "pasta": "resultados_gaia/afinidade"
+    },
+    "qsar": {
+      "codigo_saida": 0,
+      "segundos": 3095.5,
+      "python": "/media/micael/Pesquisa/Doutorado (Douglas)/Plataforma GAIA/GAIA_v3_62_0/envs/.venvs/qsar/bin/python",
+      "pasta": "resultados_gaia/qsar",
+      "afinidade": "/media/micael/Pesquisa/Doutorado (Douglas)/Plataforma GAIA/GAIA_v3_62_0/data/qsar/afinidade_5USF.csv.gz"
+    },
+    "gerador": {
+      "codigo_saida": 0,
+      "segundos": 1165.4,
+      "python": "/media/micael/Pesquisa/Doutorado (Douglas)/Plataforma GAIA/GAIA_v3_62_0/envs/.venvs/gerador/bin/python",
+      "pasta": "resultados_gaia/gerador",
+      "oraculo_qsar": "resultados_gaia/qsar/modelo_qsar.joblib",
+      "afinidade_modelo": "resultados_gaia/afinidade/modelo"
+    }
+  }
+}

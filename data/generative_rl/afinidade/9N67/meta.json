@@ -1,0 +1,52 @@
+{
+  "alvo": "dihidroorotato desidrogenase (DHODH) de Leishmania braziliensis, em complexo com orotato",
+  "receptor": "9N67",
+  "programa_docking": "AutoDock Vina",
+  "unidade": "kcal/mol (mais negativo = melhor)",
+  "versao_treino": "3.70.0",
+  "n_moleculas": 168194,
+  "enzima": "dihidroorotato desidrogenase (DHODH) de Leishmania braziliensis, em complexo com orotato",
+  "aliases": [
+    "PDB 9N67",
+    "9N67",
+    "DHODH L. braziliensis",
+    "dihydroorotate dehydrogenase"
+  ],
+  "n_bits": 2048,
+  "raio": 2,
+  "descritores": [
+    "atomos_pesados",
+    "massa",
+    "logp",
+    "tpsa",
+    "doadores_h",
+    "aceitadores_h",
+    "ligacoes_rotaveis",
+    "aneis",
+    "aneis_aromaticos",
+    "fracao_csp3"
+  ],
+  "metricas_cv_arcabouco": {
+    "spearman": 0.797048569138671,
+    "pearson": 0.7902581529923622,
+    "rmse": 1.1212889380363833,
+    "mae": 0.7371586439075484,
+    "r2": 0.6217436564023981
+  },
+  "linha_de_base": {
+    "spearman": 0.39420131503940337,
+    "pearson": 0.4441875610882032,
+    "rmse": 1.6334403497353482,
+    "mae": 1.2555037602980932,
+    "r2": 0.19729179224462023
+  },
+  "tipo": "mlp",
+  "n_entrada": 2058,
+  "ocultas": [
+    512,
+    256
+  ],
+  "dropout": 0.2,
+  "alvo_media": -6.019439262210304,
+  "alvo_dp": 1.8231585043586078
+}

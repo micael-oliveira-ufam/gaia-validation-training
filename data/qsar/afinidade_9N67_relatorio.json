@@ -1,0 +1,48 @@
+{
+  "alvo": "9N67",
+  "receptor": "9N67",
+  "planilhas": [
+    {
+      "arquivo": "triagem_9N67_leishmania_all_molecules.csv",
+      "abas": null,
+      "layout": "triagem_csv",
+      "comentario": [
+        "# triagem 05ce5aea,modo=docking,proteina=9N67,sitio=LaBOX (fator de escala 2),gpu=nao,\"caixa=centro(15.029,21.32,19.861) tamanho(12.0,12.0,12.0)\""
+      ],
+      "estados": {
+        "pronto": 195298,
+        "erro": 57
+      },
+      "linhas_lidas": 195298,
+      "descartadas": {
+        "sem_smiles": 0,
+        "sem_afinidade": 0,
+        "estado_nao_pronto": 57
+      }
+    }
+  ],
+  "linhas_lidas_total": 195298,
+  "smiles_invalidos_planilhas": 0,
+  "smiles_invalidos_hts": 0,
+  "duplicatas_removidas_nas_planilhas": 94,
+  "hts_moleculas": 195355,
+  "hts_linhas_com_composto_pai_repetido": 204,
+  "moleculas_com_docking": 195305,
+  "fracao_do_hts_com_docking": 0.9997,
+  "docking_sem_par_no_hts": 0,
+  "afinidade_positiva_invalida": 27101,
+  "receptor_assumido_linhas": 0,
+  "afinidade_valida_resumo": {
+    "n": 168201,
+    "media": -6.02,
+    "dp": 1.823,
+    "min": -10.78,
+    "p05": -8.047,
+    "mediana": -6.568,
+    "p95": -1.929,
+    "max": -0.0001109
+  },
+  "ativos_hts_com_docking": 17571,
+  "prevalencia_ativos_entre_docados": 0.09,
+  "prevalencia_ativos_hts": 0.09
+}

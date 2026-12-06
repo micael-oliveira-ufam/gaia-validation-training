@@ -1,0 +1,798 @@
+{
+  "versao_treino": "3.41.0",
+  "dispositivo": "GPU (NVIDIA GeForce RTX 5060 Ti)",
+  "recompensa": {
+    "formula": "(w·P(ativo) + (1−w)·índice farmacocinético) × fator de massa",
+    "fonte_atividade": "XGBoost (GPU) sobre ECFP4",
+    "peso_atividade": 0.6,
+    "peso_farmacocinetica": 0.4,
+    "afinidade_docking": {
+      "alvo": "tyrosyl-tRNA synthetase (Leishmania donovani)",
+      "receptor": "5USF",
+      "peso": 0.25,
+      "formula": "(1−wa)·(fórmula acima) + wa·desejabilidade(afinidade prevista)",
+      "natureza": "afinidade PREVISTA por substituto treinado em docking Vina, não docking real"
+    },
+    "indice_farmacocinetico": "QED 0,35 · Lipinski 0,25 · TPSA 0,20 · rotacionáveis 0,10 · logP 0,10",
+    "observacao": "pesos são escolha do projeto, não resultado experimental"
+  },
+  "comparacao_prior_final": {
+    "prior": {
+      "afinidade_prevista_media_kcal_mol": -7.306,
+      "n_validas": 3,
+      "p_ativo_medio": 0.4713,
+      "indice_pk_medio": 0.6262
+    },
+    "final": {
+      "afinidade_prevista_media_kcal_mol": -7.627,
+      "n_validas": 96,
+      "p_ativo_medio": 0.8048,
+      "indice_pk_medio": 0.8425
+    },
+    "n_amostras": 100
+  },
+  "metricas_geracao": {
+    "n_amostradas": 200,
+    "n_validas": 193,
+    "n_unicas": 11,
+    "n_novas": 11,
+    "validade": 0.965,
+    "unicidade": 0.05699481865284974,
+    "novidade": 1.0,
+    "diversidade_interna": 0.030075155652272034,
+    "fracao_com_estereocentro": 0.0051813471502590676
+  },
+  "enriquecimento_admet_ai_informativo": null,
+  "dataset_extra": {
+    "arquivos": [],
+    "n_moleculas": 0
+  },
+  "criado_em": "2026-10-23T02:45:48",
+  "dataset": {
+    "nome": "leishmania_major_hts",
+    "fonte": "PubChem BioAssay AID 1063",
+    "n_total": 195355,
+    "n_ativos": 17577
+  },
+  "parametros_kfold": {
+    "k": 5,
+    "epocas": 15,
+    "tamanho_max": 128,
+    "tamanho_lote": 64,
+    "taxa_aprendizado": 0.001,
+    "semente": 42,
+    "n_moleculas": 17577,
+    "aumento_estereo": 0.5
+  },
+  "por_arquitetura": {
+    "lstm": {
+      "dobras": [
+        {
+          "perda": 0.5161426661019627,
+          "perplexidade": 1.67555200481979,
+          "acuracia_token": 0.8142596017031799,
+          "taxa_validade": 0.81,
+          "dobra": 1
+        },
+        {
+          "perda": 0.5202552978874695,
+          "perplexidade": 1.6824571226239524,
+          "acuracia_token": 0.8133578281715418,
+          "taxa_validade": 0.78,
+          "dobra": 2
+        },
+        {
+          "perda": 0.5175480345431405,
+          "perplexidade": 1.6779084281625762,
+          "acuracia_token": 0.8137545456001795,
+          "taxa_validade": 0.61,
+          "dobra": 3
+        },
+        {
+          "perda": 0.5144515033079821,
+          "perplexidade": 1.6727207683255547,
+          "acuracia_token": 0.8153252187951398,
+          "taxa_validade": 0.66,
+          "dobra": 4
+        },
+        {
+          "perda": 0.5125742497552838,
+          "perplexidade": 1.6695835928787248,
+          "acuracia_token": 0.8158470323401221,
+          "taxa_validade": 0.7,
+          "dobra": 5
+        }
+      ],
+      "media": {
+        "perda": {
+          "media": 0.5161943503191677,
+          "desvio_padrao": 0.0026256074034809018
+        },
+        "perplexidade": {
+          "media": 1.6756443833621197,
+          "desvio_padrao": 0.004400648930985362
+        },
+        "acuracia_token": {
+          "media": 0.8145088453220326,
+          "desvio_padrao": 0.0009394829509498163
+        },
+        "taxa_validade": {
+          "media": 0.712,
+          "desvio_padrao": 0.07413501197140257
+        }
+      }
+    },
+    "gru": {
+      "dobras": [
+        {
+          "perda": 0.48906512382639095,
+          "perplexidade": 1.6307909195081618,
+          "acuracia_token": 0.8239852064226295,
+          "taxa_validade": 0.75,
+          "dobra": 1
+        },
+        {
+          "perda": 0.49209223616971925,
+          "perplexidade": 1.635734986177238,
+          "acuracia_token": 0.8254264915922884,
+          "taxa_validade": 0.77,
+          "dobra": 2
+        },
+        {
+          "perda": 0.491691237563011,
+          "perplexidade": 1.6350791902222566,
+          "acuracia_token": 0.82296055406928,
+          "taxa_validade": 0.74,
+          "dobra": 3
+        },
+        {
+          "perda": 0.48706244174459085,
+          "perplexidade": 1.6275282319079796,
+          "acuracia_token": 0.825415285920639,
+          "taxa_validade": 0.73,
+          "dobra": 4
+        },
+        {
+          "perda": 0.4886887510782729,
+          "perplexidade": 1.6301772497397133,
+          "acuracia_token": 0.8241223145245837,
+          "taxa_validade": 0.86,
+          "dobra": 5
+        }
+      ],
+      "media": {
+        "perda": {
+          "media": 0.489719958076397,
+          "desvio_padrao": 0.001900959493949265
+        },
+        "perplexidade": {
+          "media": 1.6318621155110697,
+          "desvio_padrao": 0.003102175930649056
+        },
+        "acuracia_token": {
+          "media": 0.8243819705058841,
+          "desvio_padrao": 0.000938512940661701
+        },
+        "taxa_validade": {
+          "media": 0.77,
+          "desvio_padrao": 0.0469041575982343
+        }
+      }
+    },
+    "transformer": {
+      "dobras": [
+        {
+          "perda": 0.5729327569618426,
+          "perplexidade": 1.7734605608672234,
+          "acuracia_token": 0.7945792410297949,
+          "taxa_validade": 0.6,
+          "dobra": 1
+        },
+        {
+          "perda": 0.581663459541787,
+          "perplexidade": 1.7890119058618184,
+          "acuracia_token": 0.7933566600650954,
+          "taxa_validade": 0.48,
+          "dobra": 2
+        },
+        {
+          "perda": 0.5742471678232582,
+          "perplexidade": 1.7757931493447048,
+          "acuracia_token": 0.7932973423257453,
+          "taxa_validade": 0.56,
+          "dobra": 3
+        },
+        {
+          "perda": 0.5786507280997831,
+          "perplexidade": 1.7836302043242327,
+          "acuracia_token": 0.7925747727079616,
+          "taxa_validade": 0.57,
+          "dobra": 4
+        },
+        {
+          "perda": 0.5675341743865631,
+          "perplexidade": 1.763912184624547,
+          "acuracia_token": 0.7959703899227818,
+          "taxa_validade": 0.57,
+          "dobra": 5
+        }
+      ],
+      "media": {
+        "perda": {
+          "media": 0.5750056573626467,
+          "desvio_padrao": 0.004864322169639189
+        },
+        "perplexidade": {
+          "media": 1.777161601004505,
+          "desvio_padrao": 0.008641642743966426
+        },
+        "acuracia_token": {
+          "media": 0.7939556812102758,
+          "desvio_padrao": 0.0011955770787187194
+        },
+        "taxa_validade": {
+          "media": 0.5559999999999999,
+          "desvio_padrao": 0.040298883359219766
+        }
+      }
+    },
+    "cnn": {
+      "dobras": [
+        {
+          "perda": 0.5043496899307767,
+          "perplexidade": 1.655908316388628,
+          "acuracia_token": 0.8435216814371512,
+          "taxa_validade": 0.03,
+          "dobra": 1
+        },
+        {
+          "perda": 0.5074383052561223,
+          "perplexidade": 1.661030686635527,
+          "acuracia_token": 0.8434737361884687,
+          "taxa_validade": 0.01,
+          "dobra": 2
+        },
+        {
+          "perda": 0.5054088010126392,
+          "perplexidade": 1.6576630362946876,
+          "acuracia_token": 0.8449182726452322,
+          "taxa_validade": 0.05,
+          "dobra": 3
+        },
+        {
+          "perda": 0.5133193948982181,
+          "perplexidade": 1.6708281386096993,
+          "acuracia_token": 0.8401892684170278,
+          "taxa_validade": 0.03,
+          "dobra": 4
+        },
+        {
+          "perda": 0.5058884586941851,
+          "perplexidade": 1.658458337824457,
+          "acuracia_token": 0.8410879734339494,
+          "taxa_validade": 0.03,
+          "dobra": 5
+        }
+      ],
+      "media": {
+        "perda": {
+          "media": 0.5072809299583882,
+          "desvio_padrao": 0.0031787996767492777
+        },
+        "perplexidade": {
+          "media": 1.6607777031505997,
+          "desvio_padrao": 0.005288984517622794
+        },
+        "acuracia_token": {
+          "media": 0.8426381864243659,
+          "desvio_padrao": 0.0017365402237100207
+        },
+        "taxa_validade": {
+          "media": 0.03,
+          "desvio_padrao": 0.012649110640673518
+        }
+      }
+    }
+  },
+  "melhor_arquitetura": "cnn",
+  "prior": {
+    "epocas": 30,
+    "taxa_validade_amostra": 0.05
+  },
+  "oraculo_atividade": {
+    "dobras": [
+      {
+        "dobra": 1,
+        "auc": 0.8249059044478871,
+        "average_precision": 0.4323122905151976,
+        "acuracia": 0.8167950653937703
+      },
+      {
+        "dobra": 2,
+        "auc": 0.8195882695491911,
+        "average_precision": 0.4189511902385318,
+        "acuracia": 0.8173581428681119
+      },
+      {
+        "dobra": 3,
+        "auc": 0.8283481613841136,
+        "average_precision": 0.4432506586978727,
+        "acuracia": 0.818740242123314
+      },
+      {
+        "dobra": 4,
+        "auc": 0.8238568680707309,
+        "average_precision": 0.42689274302225605,
+        "acuracia": 0.8168974431163779
+      },
+      {
+        "dobra": 5,
+        "auc": 0.8264306937496411,
+        "average_precision": 0.4199127119703747,
+        "acuracia": 0.8186634588313583
+      }
+    ],
+    "media": {
+      "auc": {
+        "media": 0.8246259794403127,
+        "desvio_padrao": 0.002938028026307522
+      },
+      "average_precision": {
+        "media": 0.4282639188888465,
+        "desvio_padrao": 0.008936905259597862
+      },
+      "acuracia": {
+        "media": 0.8176908704665864,
+        "desvio_padrao": 0.000847326424061147
+      }
+    },
+    "n_moleculas": 195355,
+    "n_ativos": 17577
+  },
+  "reinforcement_learning": {
+    "epocas": 30,
+    "historico": [
+      {
+        "epoca": 1,
+        "recompensa_media": 0.0,
+        "linha_base": 0.0,
+        "taxa_validade": 0.0,
+        "perda": -0.0,
+        "amostra": [],
+        "p_ativo_medio": 0.0,
+        "indice_pk_medio": 0.0
+      },
+      {
+        "epoca": 2,
+        "recompensa_media": 0.0,
+        "linha_base": 0.0,
+        "taxa_validade": 0.0,
+        "perda": -0.0,
+        "amostra": [],
+        "p_ativo_medio": 0.0,
+        "indice_pk_medio": 0.0
+      },
+      {
+        "epoca": 3,
+        "recompensa_media": 0.0,
+        "linha_base": 0.0,
+        "taxa_validade": 0.0,
+        "perda": -0.0,
+        "amostra": [],
+        "p_ativo_medio": 0.0,
+        "indice_pk_medio": 0.0
+      },
+      {
+        "epoca": 4,
+        "recompensa_media": 0.0089,
+        "linha_base": 0.0009,
+        "taxa_validade": 0.0312,
+        "perda": 0.0986,
+        "amostra": [
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1N[C@H]1C[C@H](OC[C@@H](O)CN2CCCC[C@H]2CCO[C@H]2COC3=CC=CC=C3O2)C=C1.O=C(O)C(=O)O"
+        ],
+        "p_ativo_medio": 0.7377,
+        "indice_pk_medio": 0.2457
+      },
+      {
+        "epoca": 5,
+        "recompensa_media": 0.0056,
+        "linha_base": 0.0014,
+        "taxa_validade": 0.0312,
+        "perda": 0.1174,
+        "amostra": [
+          "CCCCOC(=O)C1=CC=CC=C1OCC(=O)N[C@H](C(C)C)OC(=O)C1=CC=C(OC[C@@H](O)CN[C@H](C)C=CC=C1OC(=O)C1=CC=CO1)OCCN1C=CC[N+](C)C=C1"
+        ],
+        "p_ativo_medio": 0.304,
+        "indice_pk_medio": 0.2477
+      },
+      {
+        "epoca": 6,
+        "recompensa_media": 0.0705,
+        "linha_base": 0.0083,
+        "taxa_validade": 0.125,
+        "perda": 0.7401,
+        "amostra": [
+          "CCCCOC(=O)C1=CC=CC=C1NC(=O)CSCCOC(=O)C[N+](C)(C)CCO[C@H]1C[C@H]1C[C@H]1OC[C@@]1(O)[C@H]1CCCO1",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCCCOC(=O)C[N+](C)(C)CCO[C@H]1OC[C@]1(C)C1=CC=CC=C1.Cl",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1NC(=O)COC2=CC=CC(=C2)[N+](=O)[O-]"
+        ],
+        "p_ativo_medio": 0.5265,
+        "indice_pk_medio": 0.6825
+      },
+      {
+        "epoca": 7,
+        "recompensa_media": 0.0138,
+        "linha_base": 0.0088,
+        "taxa_validade": 0.0312,
+        "perda": -0.0266,
+        "amostra": [
+          "CCCCCOC(=O)C1=C(C)C=C[C@@H](C)[C@@]1(C)O[C@H](C)COCOO"
+        ],
+        "p_ativo_medio": 0.2783,
+        "indice_pk_medio": 0.703
+      },
+      {
+        "epoca": 8,
+        "recompensa_media": 0.0212,
+        "linha_base": 0.0101,
+        "taxa_validade": 0.0625,
+        "perda": 0.1109,
+        "amostra": [
+          "CCCOC1=CC=CC=C1COC1=CC=C(C=C1)C(=O)OC.C(=O)(C(=O)O)OC2=CC=CC=C2COC3=CC=CC=C3OCCCC3=CC=CC=C3.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1N[C@H]1C[C@H](OC[C@@H](O)CN2CCCC[C@H]2CC)[C@H]1CCO.O=C(O)C(=O)OCC"
+        ],
+        "p_ativo_medio": 0.5476,
+        "indice_pk_medio": 0.2552
+      },
+      {
+        "epoca": 9,
+        "recompensa_media": 0.0312,
+        "linha_base": 0.0122,
+        "taxa_validade": 0.0625,
+        "perda": 0.1054,
+        "amostra": [
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1NC(=O)COC2=CC=CC(=C2)[N+](=O)[O-].C(=O)(C(=O)O)O",
+          "CCOC(=O)C1=CC=C(COCCOCCOC[C@@H]1C)C[C@H]1CN(OC)C=CC=C1NC(=O)C1=CC=C(OC)C=CC(OC)=C1"
+        ],
+        "p_ativo_medio": 0.3791,
+        "indice_pk_medio": 0.5849
+      },
+      {
+        "epoca": 10,
+        "recompensa_media": 0.1208,
+        "linha_base": 0.023,
+        "taxa_validade": 0.25,
+        "perda": 0.7417,
+        "amostra": [
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl",
+          "CCCCOC(=O)C1=CC=CC=C1OCC(=O)N[C@@H]1CCC[C@H]1C[C@H]1C[C@H]1OC[C@]1(C)CC(O)=C(C)O1",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1N[C@H]1C[C@H](OC[C@@H](O)CN2CCCC[C@H]2CCO[C@H]2COC3=CC=CC=C3O2)C=C1.O=C(O)C(=O)O",
+          "CCOC1=CC=CC=C1COC1=CC=C(C=C1)NCCCOC.Cl",
+          "CCCCCOC(=O)C[N+](C)(C)CCO[C@H]1OC[C@]1(C)C1=CC=CC=C1.Cl"
+        ],
+        "p_ativo_medio": 0.4628,
+        "indice_pk_medio": 0.6664
+      },
+      {
+        "epoca": 11,
+        "recompensa_media": 0.0502,
+        "linha_base": 0.0258,
+        "taxa_validade": 0.0938,
+        "perda": 0.0499,
+        "amostra": [
+          "CCCCCCOC(=O)C[N+](C)(C)CCO[C@H]1OC[C@@H](O)C[C@]12CN(C(=O)CCOC)C=CC(Cl)=C2.C(=O)(C(=O)O)O",
+          "CCOC(=O)C1=CC=CC=C1OCC(=O)O/N=C\\C1=CCN(CC3=CC(Cl)=CC=C3)OC(=O)C1=O",
+          "CCCCCCOC(=O)C[N+](C)(C)CCO[C@H]1OC[C@]1(C)C1=CC=CC=C1.Cl"
+        ],
+        "p_ativo_medio": 0.5096,
+        "indice_pk_medio": 0.5986
+      },
+      {
+        "epoca": 12,
+        "recompensa_media": 0.174,
+        "linha_base": 0.0406,
+        "taxa_validade": 0.2812,
+        "perda": 0.4844,
+        "amostra": [
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(CO)(O)OC(C)(C)[C@H]1OCCOC1=CC=CC=C1CC1.O=C(O)C(=O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1NC(=O)COC2=CC=CC(=C2)[N+](=O)[O-].C(=O)(C(=O)O)O",
+          "CCCCCOC(=O)C[N+](C)(C)CCO[C@H]1OC[C@]1(C)C1=CC=CC=C1.Cl",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1NC(=O)COC2=CC=CC(=C2)[N+](=O)[O-].C(=O)(C(=O)O)O"
+        ],
+        "p_ativo_medio": 0.6449,
+        "indice_pk_medio": 0.6499
+      },
+      {
+        "epoca": 13,
+        "recompensa_media": 0.1409,
+        "linha_base": 0.0506,
+        "taxa_validade": 0.25,
+        "perda": 0.7624,
+        "amostra": [
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCCCCOC(=O)C[N+](C)OC(C)OC[C@H](O)COC1=CC=C(CNC(=O)CO)C(C)=CC([N+](=O)[O-])=CC(OC)=C1OC",
+          "CCCCCOC(=O)CCSC(=O)NC1=CC=C(/C=C\\C(=O)OCC(=O)NC2=CC=C(C)C=C2)C=C1.O=C(O)C(=O)O",
+          "CCCCOC1=CC=C(C(=O)COC(=O)[C@H]2C[C@H](C)CN2S(=O)(=O)C1=CC(C)=CC2=CC=C(C=C2)[N+](=O)[O-])CCOC",
+          "CCOC(=O)C1=CC=CC=C1OCCOCCOCCOC1=CC(OCC)=CCOC(=O)N[C@@H](C)C(=O)OC(C)=CC([N+](=O)[O-])=C1"
+        ],
+        "p_ativo_medio": 0.6247,
+        "indice_pk_medio": 0.5146
+      },
+      {
+        "epoca": 14,
+        "recompensa_media": 0.1001,
+        "linha_base": 0.0556,
+        "taxa_validade": 0.1875,
+        "perda": -0.7609,
+        "amostra": [
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1NC(=O)COC2=CC=CC(=C2)[N+](=O)[O-].C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1NC(=O)COC2=CC=CC(=C2)[N+](=O)[O-].C(=O)(C(=O)O)O",
+          "CCCCOC(=O)C1=CC=CC=C1NC(=O)COC(=O)C(C)SCC(=O)OC1=CC2=C(C=C1)OCO2",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1NC(=O)COC2=CC=CC(=C2)[N+](=O)[O-].C(=O)(C(=O)O)O",
+          "CCCCCOC1=CC=CC=C1CCCC[C@H]1O[C@H](C)[C@@H](C)[C@H]1OC(=O)COC(=O)C1=CC=CS1"
+        ],
+        "p_ativo_medio": 0.5047,
+        "indice_pk_medio": 0.4929
+      },
+      {
+        "epoca": 15,
+        "recompensa_media": 0.2254,
+        "linha_base": 0.0726,
+        "taxa_validade": 0.3438,
+        "perda": -0.5783,
+        "amostra": [
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCCCOC(=O)C[N+](C)(C)CCO[C@H]1C[C@H]1C[C@H]1OC[C@@]1(O)[C@H](C)COC(OC)=C(OC)OC(=O)C1=CC=CC=C1.Cl",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1NC(=O)COC2=CC=CC(=C2)[N+](=O)[O-].C(=O)(C(=O)O)O"
+        ],
+        "p_ativo_medio": 0.7162,
+        "indice_pk_medio": 0.6975
+      },
+      {
+        "epoca": 16,
+        "recompensa_media": 0.2077,
+        "linha_base": 0.0861,
+        "taxa_validade": 0.3125,
+        "perda": -0.4938,
+        "amostra": [
+          "CCCOC1=CC=CC=C1COC1=CC=CC=C1C.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1NC(=O)COC2=CC=CC(=C2)[N+](=O)[O-].C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1NC(=O)COC2=CC=CC(=C2)[N+](=O)[O-].C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O"
+        ],
+        "p_ativo_medio": 0.6982,
+        "indice_pk_medio": 0.7599
+      },
+      {
+        "epoca": 17,
+        "recompensa_media": 0.4048,
+        "linha_base": 0.1179,
+        "taxa_validade": 0.5938,
+        "perda": -0.1618,
+        "amostra": [
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCCCOC(=O)C[N+](C)(C)CCO[C@H]1OC[C@]1(C)C1=CC=CC=C1.Cl",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O"
+        ],
+        "p_ativo_medio": 0.7286,
+        "indice_pk_medio": 0.7952
+      },
+      {
+        "epoca": 18,
+        "recompensa_media": 0.4633,
+        "linha_base": 0.1525,
+        "taxa_validade": 0.6562,
+        "perda": -0.6439,
+        "amostra": [
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCCCOC(=O)C[N+](C)(C)CCO[C@H]1OC[C@]1(C)C1=CC=CC=C1.Cl",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O"
+        ],
+        "p_ativo_medio": 0.7728,
+        "indice_pk_medio": 0.8176
+      },
+      {
+        "epoca": 19,
+        "recompensa_media": 0.4486,
+        "linha_base": 0.1821,
+        "taxa_validade": 0.6562,
+        "perda": -0.8512,
+        "amostra": [
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1NC(=O)COC2=CC=CC(=C2)[N+](=O)[O-].C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1NC(=O)COC2=CC=CC(=C2)[N+](=O)[O-].C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O"
+        ],
+        "p_ativo_medio": 0.7564,
+        "indice_pk_medio": 0.7486
+      },
+      {
+        "epoca": 20,
+        "recompensa_media": 0.5108,
+        "linha_base": 0.215,
+        "taxa_validade": 0.75,
+        "perda": -0.6962,
+        "amostra": [
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1C.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1NC(=O)CCCN(CCC)C.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O"
+        ],
+        "p_ativo_medio": 0.7248,
+        "indice_pk_medio": 0.8133
+      },
+      {
+        "epoca": 21,
+        "recompensa_media": 0.4957,
+        "linha_base": 0.243,
+        "taxa_validade": 0.7188,
+        "perda": -0.9529,
+        "amostra": [
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O"
+        ],
+        "p_ativo_medio": 0.7841,
+        "indice_pk_medio": 0.7897
+      },
+      {
+        "epoca": 22,
+        "recompensa_media": 0.5914,
+        "linha_base": 0.2779,
+        "taxa_validade": 0.8438,
+        "perda": -1.1134,
+        "amostra": [
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O"
+        ],
+        "p_ativo_medio": 0.7694,
+        "indice_pk_medio": 0.8185
+      },
+      {
+        "epoca": 23,
+        "recompensa_media": 0.5792,
+        "linha_base": 0.308,
+        "taxa_validade": 0.8125,
+        "perda": -1.069,
+        "amostra": [
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O"
+        ],
+        "p_ativo_medio": 0.7792,
+        "indice_pk_medio": 0.8443
+      },
+      {
+        "epoca": 24,
+        "recompensa_media": 0.6275,
+        "linha_base": 0.3399,
+        "taxa_validade": 0.875,
+        "perda": -0.8375,
+        "amostra": [
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O"
+        ],
+        "p_ativo_medio": 0.7919,
+        "indice_pk_medio": 0.8356
+      },
+      {
+        "epoca": 25,
+        "recompensa_media": 0.6808,
+        "linha_base": 0.374,
+        "taxa_validade": 0.9375,
+        "perda": -0.3756,
+        "amostra": [
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O"
+        ],
+        "p_ativo_medio": 0.8062,
+        "indice_pk_medio": 0.848
+      },
+      {
+        "epoca": 26,
+        "recompensa_media": 0.698,
+        "linha_base": 0.4064,
+        "taxa_validade": 0.9688,
+        "perda": -0.4139,
+        "amostra": [
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O"
+        ],
+        "p_ativo_medio": 0.795,
+        "indice_pk_medio": 0.8471
+      },
+      {
+        "epoca": 27,
+        "recompensa_media": 0.6777,
+        "linha_base": 0.4336,
+        "taxa_validade": 0.9375,
+        "perda": -0.4297,
+        "amostra": [
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O"
+        ],
+        "p_ativo_medio": 0.8033,
+        "indice_pk_medio": 0.8468
+      },
+      {
+        "epoca": 28,
+        "recompensa_media": 0.7274,
+        "linha_base": 0.4629,
+        "taxa_validade": 1.0,
+        "perda": 0.1008,
+        "amostra": [
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O"
+        ],
+        "p_ativo_medio": 0.8097,
+        "indice_pk_medio": 0.8452
+      },
+      {
+        "epoca": 29,
+        "recompensa_media": 0.6559,
+        "linha_base": 0.4822,
+        "taxa_validade": 0.9062,
+        "perda": -0.6046,
+        "amostra": [
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O"
+        ],
+        "p_ativo_medio": 0.8055,
+        "indice_pk_medio": 0.8382
+      },
+      {
+        "epoca": 30,
+        "recompensa_media": 0.6969,
+        "linha_base": 0.5037,
+        "taxa_validade": 0.9688,
+        "perda": -0.5428,
+        "amostra": [
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O",
+          "CCCCOC1=CC=CC=C1COC1=CC=CC=C1Cl.C(=O)(C(=O)O)O"
+        ],
+        "p_ativo_medio": 0.7986,
+        "indice_pk_medio": 0.8339
+      }
+    ]
+  }
+}

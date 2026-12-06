@@ -1,0 +1,9 @@
+# Ambiente "afinidade": substituto da afinidade de docking (GPU preferida).
+# O PyTorch NÃO está aqui: tools/criar_ambientes.py o instala antes, da roda
+# CUDA que serve à sua placa (ou a de CPU).
+numpy>=1.26,<2.0
+pandas>=2.0,<2.2
+scipy>=1.11,<2.0
+scikit-learn>=1.4,<2.0
+xgboost>=2.0,<4.0        # device="cuda" a partir da 2.0
+rdkit>=2023.9,<2026.1

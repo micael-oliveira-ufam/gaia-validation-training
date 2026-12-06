@@ -1,0 +1,579 @@
+{
+  "versao": "1.0.0",
+  "moleculas": 195355,
+  "ativas": 17577,
+  "inativas": 177778,
+  "proporcao_ativas": 0.08997466151365463,
+  "parametros": [
+    "tpsa",
+    "violacoes_lipinski",
+    "AMES",
+    "BBB_Martins",
+    "Bioavailability_Ma",
+    "CYP1A2_Veith",
+    "CYP2C19_Veith",
+    "CYP2C9_Substrate_CarbonMangels",
+    "CYP2C9_Veith",
+    "CYP2D6_Substrate_CarbonMangels",
+    "CYP2D6_Veith",
+    "CYP3A4_Substrate_CarbonMangels",
+    "CYP3A4_Veith",
+    "Caco2_Wang",
+    "Carcinogens_Lagunin",
+    "Clearance_Hepatocyte_AZ",
+    "Clearance_Microsome_AZ",
+    "ClinTox",
+    "DILI",
+    "HIA_Hou",
+    "Half_Life_Obach",
+    "HydrationFreeEnergy_FreeSolv",
+    "LD50_Zhu",
+    "Lipinski",
+    "Lipophilicity_AstraZeneca",
+    "NR-AR",
+    "NR-AR-LBD",
+    "NR-AhR",
+    "NR-Aromatase",
+    "NR-ER",
+    "NR-ER-LBD",
+    "NR-PPAR-gamma",
+    "PAMPA_NCATS",
+    "PPBR_AZ",
+    "Pgp_Broccatelli",
+    "QED",
+    "SR-ARE",
+    "SR-ATAD5",
+    "SR-HSE",
+    "SR-MMP",
+    "SR-p53",
+    "Skin_Reaction",
+    "Solubility_AqSolDB",
+    "VDss_Lombardo",
+    "hERG",
+    "hydrogen_bond_acceptors",
+    "hydrogen_bond_donors",
+    "logP",
+    "molecular_weight",
+    "stereo_centers"
+  ],
+  "nucleos": 16,
+  "gpu": {
+    "disponivel": false,
+    "nome": "",
+    "fonte": "",
+    "n_gpus": 0,
+    "motivo": "a GPU é sm_120 e o PyTorch instalado só traz kernels para sm_50, sm_60, sm_70, sm_75, sm_80, sm_86, sm_90; tudo seguirá na CPU",
+    "lightgbm_gpu": false,
+    "peso_positiva": 10.114240200261706
+  },
+  "dobras": 5,
+  "maiores_efeitos": [
+    {
+      "parametro": "hERG",
+      "rotulo": "hERG (bloqueio)",
+      "media_ativas": 0.6833029697900667,
+      "media_inativas": 0.4693060986173767,
+      "cliffs_delta": 0.4295133766387451,
+      "ic95_inf": 0.40325518281250006,
+      "ic95_sup": 0.44867829062500003,
+      "auc_univariada": 0.7147566883193726,
+      "p_bh": 0.0
+    },
+    {
+      "parametro": "CYP2D6_Veith",
+      "rotulo": "Inibição de CYP2D6",
+      "media_ativas": 0.38370950105251184,
+      "media_inativas": 0.18243468876913901,
+      "cliffs_delta": 0.3950107799180407,
+      "ic95_inf": 0.3694655359375,
+      "ic95_sup": 0.4168798890625001,
+      "auc_univariada": 0.6975053899590203,
+      "p_bh": 0.0
+    },
+    {
+      "parametro": "logP",
+      "rotulo": "logP",
+      "media_ativas": 3.6513071513910225,
+      "media_inativas": 2.9000767490915638,
+      "cliffs_delta": 0.3506289405540701,
+      "ic95_inf": 0.3285233765624999,
+      "ic95_sup": 0.37116619999999995,
+      "auc_univariada": 0.6753144702770351,
+      "p_bh": 0.0
+    },
+    {
+      "parametro": "Pgp_Broccatelli",
+      "rotulo": "Substrato de P-gp",
+      "media_ativas": 0.561047306138704,
+      "media_inativas": 0.3690698393502008,
+      "cliffs_delta": 0.34953534745101544,
+      "ic95_inf": 0.32696254843749994,
+      "ic95_sup": 0.37452530312500004,
+      "auc_univariada": 0.6747676737255077,
+      "p_bh": 0.0
+    },
+    {
+      "parametro": "SR-ARE",
+      "rotulo": "Resposta antioxidante (ARE)",
+      "media_ativas": 0.5003864368208454,
+      "media_inativas": 0.38218597014253725,
+      "cliffs_delta": 0.2705404058721117,
+      "ic95_inf": 0.24892882187499998,
+      "ic95_sup": 0.2974388390624999,
+      "auc_univariada": 0.6352702029360558,
+      "p_bh": 0.0
+    },
+    {
+      "parametro": "SR-MMP",
+      "rotulo": "Potencial de membrana mitocondrial",
+      "media_ativas": 0.45750604767594016,
+      "media_inativas": 0.3189528079964901,
+      "cliffs_delta": 0.2606623546636082,
+      "ic95_inf": 0.23908960156250006,
+      "ic95_sup": 0.28704231718749995,
+      "auc_univariada": 0.6303311773318041,
+      "p_bh": 0.0
+    },
+    {
+      "parametro": "molecular_weight",
+      "rotulo": "Massa molecular (g/mol)",
+      "media_ativas": 384.63788593047735,
+      "media_inativas": 350.4417868690164,
+      "cliffs_delta": 0.2597029703021627,
+      "ic95_inf": 0.23786930937500006,
+      "ic95_sup": 0.28195716874999993,
+      "auc_univariada": 0.6298514851510814,
+      "p_bh": 0.0
+    },
+    {
+      "parametro": "SR-HSE",
+      "rotulo": "Choque térmico (HSE)",
+      "media_ativas": 0.1565807191215793,
+      "media_inativas": 0.10117734027832466,
+      "cliffs_delta": 0.25463053584649487,
+      "ic95_inf": 0.23231572968749997,
+      "ic95_sup": 0.2838652828124999,
+      "auc_univariada": 0.6273152679232474,
+      "p_bh": 0.0
+    },
+    {
+      "parametro": "Lipophilicity_AstraZeneca",
+      "rotulo": "Lipofilia (AstraZeneca)",
+      "media_ativas": 2.856157916595551,
+      "media_inativas": 2.375749143313571,
+      "cliffs_delta": 0.24847566162764512,
+      "ic95_inf": 0.22130889374999993,
+      "ic95_sup": 0.2769545031249999,
+      "auc_univariada": 0.6242378308138226,
+      "p_bh": 0.0
+    },
+    {
+      "parametro": "PPBR_AZ",
+      "rotulo": "Ligação a proteínas plasmáticas (%)",
+      "media_ativas": 91.65102041303977,
+      "media_inativas": 86.08730301949623,
+      "cliffs_delta": 0.2353084200221811,
+      "ic95_inf": 0.2094638718749999,
+      "ic95_sup": 0.2576605328124999,
+      "auc_univariada": 0.6176542100110906,
+      "p_bh": 0.0
+    },
+    {
+      "parametro": "QED",
+      "rotulo": "QED (semelhança a fármaco)",
+      "media_ativas": 0.5848725948682938,
+      "media_inativas": 0.6542962453171935,
+      "cliffs_delta": -0.23196070979309635,
+      "ic95_inf": -0.25755674687499996,
+      "ic95_sup": -0.20724185468749995,
+      "auc_univariada": 0.3840196451034518,
+      "p_bh": 0.0
+    },
+    {
+      "parametro": "NR-Aromatase",
+      "rotulo": "Aromatase",
+      "media_ativas": 0.20049055584001824,
+      "media_inativas": 0.1400450685686643,
+      "cliffs_delta": 0.2270434661956673,
+      "ic95_inf": 0.20514545468749998,
+      "ic95_sup": 0.2560789703125001,
+      "auc_univariada": 0.6135217330978336,
+      "p_bh": 0.0
+    },
+    {
+      "parametro": "Bioavailability_Ma",
+      "rotulo": "Biodisponibilidade oral",
+      "media_ativas": 0.8124292086249075,
+      "media_inativas": 0.8505507109991113,
+      "cliffs_delta": -0.21603012102737684,
+      "ic95_inf": -0.23609230625000002,
+      "ic95_sup": -0.19436232031249998,
+      "auc_univariada": 0.3919849394863116,
+      "p_bh": 0.0
+    },
+    {
+      "parametro": "HydrationFreeEnergy_FreeSolv",
+      "rotulo": "Energia livre de hidratação",
+      "media_ativas": -8.931208203902827,
+      "media_inativas": -9.7109955208181,
+      "cliffs_delta": 0.21318404579592842,
+      "ic95_inf": 0.18841363906250005,
+      "ic95_sup": 0.2349637671875001,
+      "auc_univariada": 0.6065920228979642,
+      "p_bh": 0.0
+    },
+    {
+      "parametro": "CYP3A4_Veith",
+      "rotulo": "Inibição de CYP3A4",
+      "media_ativas": 0.5981220060306083,
+      "media_inativas": 0.4885843377695778,
+      "cliffs_delta": 0.19754130517270285,
+      "ic95_inf": 0.17024473906249996,
+      "ic95_sup": 0.22555015468750006,
+      "auc_univariada": 0.5987706525863514,
+      "p_bh": 0.0
+    }
+  ],
+  "desempenho_admet": [
+    {
+      "modelo": "Extra trees",
+      "roc_auc": 0.8366800972630376,
+      "pr_auc": 0.4352526302258731,
+      "mcc": 0.3422137915830932,
+      "acuracia_equilibrada": 0.6004182639740978,
+      "f1": 0.3202442905681476,
+      "ef_1pct": 8.833375143810864,
+      "ef_5pct": 6.152200733293924,
+      "segundos": 82.4466643333435
+    },
+    {
+      "modelo": "Random forest",
+      "roc_auc": 0.8321833744533217,
+      "pr_auc": 0.42741383864666294,
+      "mcc": 0.2985117259529876,
+      "acuracia_equilibrada": 0.5673086735446496,
+      "f1": 0.23470267164607872,
+      "ef_1pct": 8.92438222835753,
+      "ef_5pct": 6.042969871374889,
+      "segundos": 221.19898009300232
+    },
+    {
+      "modelo": "XGBoost",
+      "roc_auc": 0.8260537675799999,
+      "pr_auc": 0.42183921233303734,
+      "mcc": 0.3169918018261558,
+      "acuracia_equilibrada": 0.5795202329409787,
+      "f1": 0.26869525126786536,
+      "ef_1pct": 8.986949598983365,
+      "ef_5pct": 5.940565938325794,
+      "segundos": 21.566235065460205
+    },
+    {
+      "modelo": "LightGBM",
+      "roc_auc": 0.8232571375312406,
+      "pr_auc": 0.40775208747162206,
+      "mcc": 0.34031651424039366,
+      "acuracia_equilibrada": 0.7241174609886065,
+      "f1": 0.3988094072492999,
+      "ef_1pct": 8.816311315458364,
+      "ef_5pct": 5.713001642661141,
+      "segundos": 31.77335810661316
+    },
+    {
+      "modelo": "Perceptron multicamadas",
+      "roc_auc": 0.8080015492018525,
+      "pr_auc": 0.39098055408302973,
+      "mcc": 0.30753859966217895,
+      "acuracia_equilibrada": 0.5848230426527122,
+      "f1": 0.2802587276271487,
+      "ef_1pct": 8.639985089149198,
+      "ef_5pct": 5.669764426484856,
+      "segundos": 118.9724645614624
+    },
+    {
+      "modelo": "CatBoost",
+      "roc_auc": 0.8176264395644928,
+      "pr_auc": 0.3836444829126502,
+      "mcc": 0.31305969334286676,
+      "acuracia_equilibrada": 0.7370758474083909,
+      "f1": 0.36036848353696105,
+      "ef_1pct": 8.264580865394196,
+      "ef_5pct": 5.42399498716703,
+      "segundos": 43.18331813812256
+    },
+    {
+      "modelo": "Gradient boosting (hist)",
+      "roc_auc": 0.8104773413580084,
+      "pr_auc": 0.3624385661374283,
+      "mcc": 0.29720636305258874,
+      "acuracia_equilibrada": 0.7326594613198105,
+      "f1": 0.3430391897719843,
+      "ef_1pct": 8.002935497322527,
+      "ef_5pct": 5.144090903499506,
+      "segundos": 54.56521725654602
+    },
+    {
+      "modelo": "Regressão logística",
+      "roc_auc": 0.7835944118920338,
+      "pr_auc": 0.28560313917743907,
+      "mcc": 0.25678224820947243,
+      "acuracia_equilibrada": 0.7124351458423964,
+      "f1": 0.30432552980882754,
+      "ef_1pct": 5.6822548413825205,
+      "ef_5pct": 4.3442024042382466,
+      "segundos": 5.918260097503662
+    },
+    {
+      "modelo": "Random forest (XGBoost)",
+      "roc_auc": 0.7380101378751925,
+      "pr_auc": 0.2614499040356293,
+      "mcc": 0.22553167833605334,
+      "acuracia_equilibrada": 0.6848924274546142,
+      "f1": 0.28631036387065106,
+      "ef_1pct": 5.983715808943355,
+      "ef_5pct": 4.088192571615511,
+      "segundos": 1.4323835372924805
+    }
+  ],
+  "desempenho_estrutural": [
+    {
+      "modelo": "XGBoost",
+      "roc_auc": 0.8109089742030039,
+      "pr_auc": 0.3969159887744784,
+      "mcc": 0.2861388173574995,
+      "acuracia_equilibrada": 0.5663310515587918,
+      "f1": 0.2312363601859759,
+      "ef_1pct": 8.742368059264198,
+      "ef_5pct": 5.676591355354796,
+      "segundos": 10.875673294067383
+    },
+    {
+      "modelo": "LightGBM",
+      "roc_auc": 0.8092033935776832,
+      "pr_auc": 0.3843460477271291,
+      "mcc": 0.3193633391545102,
+      "acuracia_equilibrada": 0.7222497511496646,
+      "f1": 0.37669709425434617,
+      "ef_1pct": 8.423843263350863,
+      "ef_5pct": 5.474059132213254,
+      "segundos": 17.13770031929016
+    },
+    {
+      "modelo": "Random forest",
+      "roc_auc": 0.8038809687150973,
+      "pr_auc": 0.3778298264460724,
+      "mcc": 0.2844002673831504,
+      "acuracia_equilibrada": 0.5797442553184008,
+      "f1": 0.2652128033767147,
+      "ef_1pct": 8.338524121588362,
+      "ef_5pct": 5.484299525518163,
+      "segundos": 136.61353278160095
+    },
+    {
+      "modelo": "CatBoost",
+      "roc_auc": 0.8000439844240261,
+      "pr_auc": 0.3563116529705239,
+      "mcc": 0.2865987462637647,
+      "acuracia_equilibrada": 0.7214495646178958,
+      "f1": 0.3379315294624273,
+      "ef_1pct": 7.906240469991694,
+      "ef_5pct": 5.090613294018312,
+      "segundos": 89.87439012527466
+    },
+    {
+      "modelo": "Extra trees",
+      "roc_auc": 0.7985455667181952,
+      "pr_auc": 0.3535070034251427,
+      "mcc": 0.29887285984614825,
+      "acuracia_equilibrada": 0.6051944763218048,
+      "f1": 0.3179391970294732,
+      "ef_1pct": 7.331758248790859,
+      "ef_5pct": 5.303385910464764,
+      "segundos": 57.17051982879639
+    },
+    {
+      "modelo": "Perceptron multicamadas",
+      "roc_auc": 0.7918535651945642,
+      "pr_auc": 0.34978198447594566,
+      "mcc": 0.24920255221382814,
+      "acuracia_equilibrada": 0.555128284744278,
+      "f1": 0.197495183044316,
+      "ef_1pct": 8.042751096811696,
+      "ef_5pct": 5.033722220102149,
+      "segundos": 93.30838418006897
+    },
+    {
+      "modelo": "Gradient boosting (hist)",
+      "roc_auc": 0.7954245723155469,
+      "pr_auc": 0.3454709748836984,
+      "mcc": 0.2830995410954749,
+      "acuracia_equilibrada": 0.7195316841107405,
+      "f1": 0.3348515471547724,
+      "ef_1pct": 7.86073692771836,
+      "ef_5pct": 4.957488181054489,
+      "segundos": 29.593004941940308
+    },
+    {
+      "modelo": "Random forest (XGBoost)",
+      "roc_auc": 0.7119792215531108,
+      "pr_auc": 0.24999939780184116,
+      "mcc": 0.1964857942049574,
+      "acuracia_equilibrada": 0.661090768778628,
+      "f1": 0.2676040784775647,
+      "ef_1pct": 6.353432089914189,
+      "ef_5pct": 3.862903918907503,
+      "segundos": 0.9293529987335205
+    },
+    {
+      "modelo": "Regressão logística",
+      "roc_auc": 0.7421294360414821,
+      "pr_auc": 0.22954564867456578,
+      "mcc": 0.21617452464935216,
+      "acuracia_equilibrada": 0.6791677821526636,
+      "f1": 0.2783507598928326,
+      "ef_1pct": 4.595857769606683,
+      "ef_5pct": 3.61144537219806,
+      "segundos": 12.510956525802612
+    }
+  ],
+  "ablacao_afinidade": [
+    {
+      "conjunto": "ADMET (referência)",
+      "n_caracteristicas": 50,
+      "melhor_modelo": "Extra trees",
+      "roc_auc": 0.8366800972630376,
+      "pr_auc": 0.4352526302258731,
+      "ef_1pct": 8.833375143810864,
+      "ganho_pr_auc": 0.0
+    },
+    {
+      "conjunto": "ADMET + docking medido",
+      "n_caracteristicas": 53,
+      "melhor_modelo": "Extra trees",
+      "roc_auc": 0.8362218237063354,
+      "pr_auc": 0.4355806607843116,
+      "ef_1pct": 8.850438972163364,
+      "ganho_pr_auc": 0.0003280305584384968
+    },
+    {
+      "conjunto": "ADMET + docking previsto (fora-da-dobra)",
+      "n_caracteristicas": 51,
+      "melhor_modelo": "Extra trees",
+      "roc_auc": 0.8365287418454731,
+      "pr_auc": 0.43534393214912737,
+      "ef_1pct": 8.799247487105864,
+      "ganho_pr_auc": 9.130192325423891e-05
+    }
+  ],
+  "alvo_docking": "tyrosyl-tRNA synthetase (Leishmania donovani), 5USF",
+  "criterio_selecao": "pr_auc",
+  "comite_admet": [
+    "Extra trees",
+    "Random forest",
+    "XGBoost"
+  ],
+  "metricas_comite_admet": {
+    "roc_auc": 0.8374739301161127,
+    "pr_auc": 0.4432043092442317,
+    "mcc": 0.3244228531171842,
+    "acuracia_equilibrada": 0.5802528464325338,
+    "f1": 0.2713451376657087,
+    "ef_1pct": 9.186027596429199,
+    "ef_5pct": 6.227296950863258,
+    "supera_melhor_individual": true
+  },
+  "comite_estrutural": [
+    "XGBoost",
+    "LightGBM",
+    "Random forest"
+  ],
+  "metricas_comite_estrutural": {
+    "roc_auc": 0.815324418152465,
+    "pr_auc": 0.4050294559079908,
+    "mcc": 0.33512736249174285,
+    "acuracia_equilibrada": 0.6124862141989399,
+    "f1": 0.34084473337853466,
+    "ef_1pct": 8.810623372674197,
+    "ef_5pct": 5.764203609185688,
+    "supera_melhor_individual": true
+  },
+  "importancia_top15": [
+    {
+      "parametro": "CYP2D6_Veith",
+      "importancia": 0.012527450109397301,
+      "desvio": 0.0007644746456762813
+    },
+    {
+      "parametro": "SR-MMP",
+      "importancia": 0.0073257538662827954,
+      "desvio": 0.0004993945141571279
+    },
+    {
+      "parametro": "hERG",
+      "importancia": 0.0067707556630485595,
+      "desvio": 0.0012231559296909753
+    },
+    {
+      "parametro": "Pgp_Broccatelli",
+      "importancia": 0.0030296036379479085,
+      "desvio": 0.0005272699775918245
+    },
+    {
+      "parametro": "SR-ARE",
+      "importancia": 0.0027874149830563097,
+      "desvio": 0.00010080149994053507
+    },
+    {
+      "parametro": "ClinTox",
+      "importancia": 0.0011812920140540362,
+      "desvio": 0.00010492275384284859
+    },
+    {
+      "parametro": "CYP3A4_Veith",
+      "importancia": 0.0010604268096577145,
+      "desvio": 0.0002696992781419271
+    },
+    {
+      "parametro": "CYP2D6_Substrate_CarbonMangels",
+      "importancia": 0.0010348300969981554,
+      "desvio": 0.00014910636360300096
+    },
+    {
+      "parametro": "QED",
+      "importancia": 0.0008666532448479888,
+      "desvio": 8.863117258394358e-05
+    },
+    {
+      "parametro": "AMES",
+      "importancia": 0.0008379117343002562,
+      "desvio": 6.260590987961459e-06
+    },
+    {
+      "parametro": "SR-HSE",
+      "importancia": 0.0007721194713186108,
+      "desvio": 0.0001448968423928038
+    },
+    {
+      "parametro": "CYP2C9_Veith",
+      "importancia": 0.0007110431169879972,
+      "desvio": 0.00013704059717837273
+    },
+    {
+      "parametro": "SR-p53",
+      "importancia": 0.0005688123128896327,
+      "desvio": 6.098437684248852e-05
+    },
+    {
+      "parametro": "DILI",
+      "importancia": 0.00040704261438558503,
+      "desvio": 0.00014771429609897795
+    },
+    {
+      "parametro": "NR-Aromatase",
+      "importancia": 0.00040453850277818076,
+      "desvio": 9.162941040611115e-05
+    }
+  ],
+  "segundos": 3082.8,
+  "ressalva": "Rótulos de HTS de ponto único, sem confirmação dose-resposta e sem estereoquímica. Em ensaio fenotípico celular as ativas tendem a ser mais lipofílicas e promíscuas, e parte do sinal aprendido é esse viés de triagem, não mecanismo antiparasitário. O modelo prioriza candidatos; não afirma atividade."
+}

@@ -1,0 +1,28 @@
+{
+  "script": "tools/qsar_painel_esqueleto.py",
+  "n_moleculas": 195355,
+  "n_ativas": 17577,
+  "prevalencia": 0.08997466151365463,
+  "n_atributos": 50,
+  "dobras": 5,
+  "semente": 42,
+  "nucleos": 2,
+  "gpu": false,
+  "esqueletos_distintos": 68206,
+  "fracao_teste_com_esqueleto_no_treino": {
+    "esqueleto": 0.0,
+    "aleatoria": 0.777686775357682
+  },
+  "versoes": {
+    "sklearn": "1.9.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5"
+  },
+  "amostra_de_teste": false,
+  "familias": [
+    "Regressão logística",
+    "Extra trees",
+    "Gradient boosting (hist)",
+    "XGBoost"
+  ]
+}

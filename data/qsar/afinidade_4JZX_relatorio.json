@@ -1,0 +1,48 @@
+{
+  "alvo": "farnesyl pyrophosphate synthase, FPPS (Leishmania major)",
+  "receptor": "4JZX",
+  "planilhas": [
+    {
+      "arquivo": "triagem_4JZX_leishmania.csv",
+      "abas": null,
+      "layout": "triagem_csv",
+      "comentario": [
+        "# triagem bea0fc15,modo=docking,proteina=4JZX,sitio=LaBOX (fator de escala 2),gpu=nao,\"caixa=centro(56.456,43.141,37.785) tamanho(16.694,16.718,13.516)\""
+      ],
+      "estados": {
+        "pronto": 195298,
+        "erro": 57
+      },
+      "linhas_lidas": 195298,
+      "descartadas": {
+        "sem_smiles": 0,
+        "sem_afinidade": 0,
+        "estado_nao_pronto": 57
+      }
+    }
+  ],
+  "linhas_lidas_total": 195298,
+  "smiles_invalidos_planilhas": 0,
+  "smiles_invalidos_hts": 0,
+  "duplicatas_removidas_nas_planilhas": 94,
+  "hts_moleculas": 195355,
+  "hts_linhas_com_composto_pai_repetido": 204,
+  "moleculas_com_docking": 195305,
+  "fracao_do_hts_com_docking": 0.9997,
+  "docking_sem_par_no_hts": 0,
+  "afinidade_positiva_invalida": 242,
+  "receptor_assumido_linhas": 0,
+  "afinidade_valida_resumo": {
+    "n": 195062,
+    "media": -8.525,
+    "dp": 1.16,
+    "min": -12.86,
+    "p05": -10.27,
+    "mediana": -8.597,
+    "p95": -6.578,
+    "max": -0.01202
+  },
+  "ativos_hts_com_docking": 17571,
+  "prevalencia_ativos_entre_docados": 0.09,
+  "prevalencia_ativos_hts": 0.09
+}

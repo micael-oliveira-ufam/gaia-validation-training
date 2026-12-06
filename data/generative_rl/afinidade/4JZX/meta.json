@@ -1,0 +1,54 @@
+{
+  "alvo": "farnesyl pyrophosphate synthase, FPPS (Leishmania major)",
+  "receptor": "4JZX",
+  "programa_docking": "AutoDock Vina",
+  "unidade": "kcal/mol (mais negativo = melhor)",
+  "versao_treino": "3.70.0",
+  "n_moleculas": 195062,
+  "enzima": "farnesyl pyrophosphate synthase, FPPS (Leishmania major)",
+  "aliases": [
+    "PDB 4JZX",
+    "4JZX",
+    "FPPS L. major",
+    "farnesyl diphosphate synthase",
+    "farnesyl pyrophosphate synthase",
+    "farnesil difosfato sintase"
+  ],
+  "n_bits": 2048,
+  "raio": 2,
+  "descritores": [
+    "atomos_pesados",
+    "massa",
+    "logp",
+    "tpsa",
+    "doadores_h",
+    "aceitadores_h",
+    "ligacoes_rotaveis",
+    "aneis",
+    "aneis_aromaticos",
+    "fracao_csp3"
+  ],
+  "metricas_cv_arcabouco": {
+    "spearman": 0.8858343035722844,
+    "pearson": 0.87928326113771,
+    "rmse": 0.5525511282928267,
+    "mae": 0.37063497393524464,
+    "r2": 0.7729388249790106
+  },
+  "linha_de_base": {
+    "spearman": 0.628187583658632,
+    "pearson": 0.5643598059213895,
+    "rmse": 0.9572681789706694,
+    "mae": 0.6770471024783915,
+    "r2": 0.31850105801423156
+  },
+  "tipo": "mlp",
+  "n_entrada": 2058,
+  "ocultas": [
+    512,
+    256
+  ],
+  "dropout": 0.2,
+  "alvo_media": -8.524765337687505,
+  "alvo_dp": 1.1595808367489377
+}

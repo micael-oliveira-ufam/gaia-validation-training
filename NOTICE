@@ -1,0 +1,23 @@
+Plataforma GAIA
+Geração de derivados e Análise Inteligente de Ativos Amazônicos
+
+Copyright 2026 Douglas Souza, Micael Davi Lima de Oliveira e
+Fernanda Guilhon-Simplicio (Universidade Federal do Amazonas)
+
+Este produto inclui software desenvolvido no Programa de Pós-Graduação em
+Inovação Farmacêutica e na Faculdade de Ciências Farmacêuticas da
+Universidade Federal do Amazonas.
+
+Licenciado sob a Apache License, versão 2.0 (ver LICENSE).
+
+A plataforma depende de software de terceiros — entre outros RDKit,
+AutoDock Vina, Open Babel, Meeko, GROMACS, PROPKA 3, scikit-learn e
+PyTorch — e cada um é distribuído sob a sua própria licença, que
+prevalece sobre esta. A tela de Configurações lista os pacotes
+instalados nesta máquina com a versão e a licença que cada um declara
+(ver `backend/app/core/estatisticas.py`).
+
+Os artefatos binários que acompanham o pacote e não são código desta
+plataforma — o executável do AutoDock Vina em `bin/`, os pesos de modelo
+em `ml/` e `data/` — não são cobertos por esta licença: cada um mantém a
+licença e os termos da sua origem.

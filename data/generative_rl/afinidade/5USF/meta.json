@@ -1,0 +1,54 @@
+{
+  "alvo": "tyrosyl-tRNA synthetase (Leishmania donovani)",
+  "receptor": "5USF",
+  "programa_docking": "AutoDock Vina",
+  "unidade": "kcal/mol (mais negativo = melhor)",
+  "versao_treino": "3.70.0",
+  "n_moleculas": 194558,
+  "enzima": "tyrosyl-tRNA synthetase (Leishmania donovani)",
+  "aliases": [
+    "tyrosyl-tRNA synthetase",
+    "tyrosine-tRNA ligase",
+    "tirosil-tRNA sintetase",
+    "TyrRS",
+    "TyrRS Leishmania donovani",
+    "5USF"
+  ],
+  "n_bits": 2048,
+  "raio": 2,
+  "descritores": [
+    "atomos_pesados",
+    "massa",
+    "logp",
+    "tpsa",
+    "doadores_h",
+    "aceitadores_h",
+    "ligacoes_rotaveis",
+    "aneis",
+    "aneis_aromaticos",
+    "fracao_csp3"
+  ],
+  "metricas_cv_arcabouco": {
+    "spearman": 0.9028693650715335,
+    "pearson": 0.9108492974907876,
+    "rmse": 0.4680514674880414,
+    "mae": 0.3522587891749461,
+    "r2": 0.8294900834869244
+  },
+  "linha_de_base": {
+    "spearman": 0.7292781466585984,
+    "pearson": 0.7335206872907594,
+    "rmse": 0.7703979723284504,
+    "mae": 0.6052422770778004,
+    "r2": 0.5380524358437131
+  },
+  "tipo": "mlp",
+  "n_entrada": 2058,
+  "ocultas": [
+    512,
+    256
+  ],
+  "dropout": 0.2,
+  "alvo_media": -8.863679021165927,
+  "alvo_dp": 1.1334928640504545
+}

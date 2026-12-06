@@ -1,0 +1,56 @@
+
+tools/validacao_qsar.py
+=======================
+
+Validação QSAR que responde às perguntas de uma banca, com números:
+
+  1. A divisão aleatória superestima o desempenho? Compara, no MESMO conjunto
+     e com o MESMO modelo, três esquemas de validação cruzada estratificada:
+        * ``aleatoria``   : estratificada por classe (o esquema usual);
+        * ``sem_duplicata``: aleatória, mas moléculas com o mesmo SMILES
+                            canônico ficam todas na mesma dobra;
+        * ``scaffold``    : agrupada pelo esqueleto de Bemis-Murcko, de modo que
+                            nenhum esqueleto aparece ao mesmo tempo no treino
+                            e no teste (StratifiedGroupKFold).
+  2. O modelo agrega algo além de um critério trivial? Mede, nas mesmas dobras,
+     as linhas de base: escores aleatórios, logP sozinho (sentido definido no
+     TREINO de cada dobra), os seis descritores clássicos com o mesmo modelo e
+     o conjunto completo de descritores.
+  3. O resultado depende da semente? Repete com várias sementes e informa média,
+     desvio e intervalo de confiança por bootstrap das probabilidades fora da
+     dobra (out-of-fold).
+  4. Há vazamento? Conta duplicatas por SMILES canônico (e se têm rótulos
+     discordantes), a fração do teste cujo esqueleto aparece no treino em cada
+     esquema, e a similaridade de Tanimoto do vizinho mais próximo (treino) por
+     esquema.
+  5. O rótulo e a prevalência estão declarados? O relatório abre com a contagem
+     de ativas/inativas e a prevalência, que é o que dá sentido a qualquer métrica.
+
+O que NÃO faz: não usa os atributos ADMET-AI (ver ``--ressalva`` no relatório): são
+saídas de outros modelos, funções da mesma estrutura, e entram no QSAR principal
+(tools/qsar_leishmania.py) mas não aqui, onde a pergunta é sobre o esquema de
+divisão e sobre os critérios triviais com descritores estruturais.
+
+Uso:
+    python tools/validacao_qsar.py --hts leishmania_major_hts.csv \
+        --saida resultados_validacao --sementes 42 43 44
+
+Saídas: ``validacao_qsar.json`` (tudo), ``validacao_qsar.csv`` (uma linha por
+esquema × modelo × semente), ``validacao_qsar_resumo.csv`` (média e IC) e
+``LEIA-ME.txt``.
+
+
+Prevalência: 0.0900 (PR-AUC por acaso = prevalência)
+      esquema       metodo  pr_auc_media  pr_auc_dp  roc_auc_media  ef_1_media  ef_5_media
+    aleatoria    aleatorio         0.090      0.000          0.500       1.001       1.004
+    aleatoria  classicos_6         0.272      0.000          0.746       6.528       4.102
+    aleatoria  completo_29         0.387      0.001          0.805       8.615       5.556
+    aleatoria logP_sozinho         0.164      0.000          0.675       2.753       2.491
+     scaffold    aleatorio         0.090      0.000          0.499       0.990       0.984
+     scaffold  classicos_6         0.243      0.002          0.728       5.707       3.714
+     scaffold  completo_29         0.331      0.001          0.780       7.679       4.861
+     scaffold logP_sozinho         0.164      0.000          0.675       2.753       2.491
+sem_duplicata    aleatorio         0.090      0.000          0.500       0.997       0.991
+sem_duplicata  classicos_6         0.273      0.002          0.746       6.615       4.109
+sem_duplicata  completo_29         0.387      0.002          0.805       8.568       5.590
+sem_duplicata logP_sozinho         0.164      0.000          0.675       2.753       2.491

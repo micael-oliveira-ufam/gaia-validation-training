@@ -1,0 +1,103 @@
+# =====================================================================
+#  GAIA — dependências para TREINAR (QSAR) e GERAR derivados por RL
+# =====================================================================
+#
+#  Para quê: instalar, de uma vez, tudo o que os scripts de tools/ pedem
+#  para treinar o QSAR e o gerador de derivados por aprendizado por
+#  reforço. É um arquivo à parte do requirements.txt da raiz porque o
+#  servidor da plataforma não precisa de XGBoost, LightGBM, CatBoost nem
+#  SHAP, e quem só roda a interface não deve baixá-los.
+#
+#  DESDE A 3.61.0 PREFIRA OS AMBIENTES ISOLADOS (um por treinador, sem
+#  conflito de versões entre eles, PyTorch da roda CUDA certa para a sua
+#  placa):
+#
+#      python tools/criar_ambientes.py
+#
+#  Este arquivo único continua valendo para quem quer tudo num ambiente só.
+#
+#  Como instalar (de dentro da pasta do projeto, com o ambiente virtual
+#  da GAIA ativo):
+#
+#      pip install -r tools/requirements.txt
+#
+#  O que cada script usa:
+#      qsar_leishmania.py            numpy, pandas, scipy, scikit-learn,
+#                                    xgboost, lightgbm, catboost, shap,
+#                                    matplotlib, joblib, admet-ai
+#      treinar_gerador_derivados.py  torch, rdkit, scikit-learn, joblib,
+#                                    matplotlib (gráficos de validação);
+#                                    admet-ai só com --com-admet-ai.
+#                                    Usa a GPU sozinho quando ela executa.
+#      gerar_derivados_rl_farmacocinetica.py
+#                                    torch, rdkit, pillow (pranchas)
+#      treinar_afinidade.py          numpy, pandas, scipy, scikit-learn,
+#                                    xgboost, rdkit, torch (GPU preferida)
+#      preparar_afinidades.py        pandas, openpyxl, rdkit
+#      minerar_fragmentos_ativos.py  rdkit, pandas
+#
+#  Python: use 3.10, 3.11 ou 3.12. O numpy<2 (exigido pelo admet-ai) não
+#  tem pacote pronto para o Python 3.13, e o pip tentaria compilá-lo.
+#
+#  Os tetos de versão são os MESMOS do requirements.txt da raiz, de
+#  propósito: o admet-ai exige pandas<2.2, e pandas 2.1 só tem suporte a
+#  numpy<2. Um teto diferente aqui faria o pip resolver outro conjunto
+#  de versões e o treino deixaria de ser reprodutível em relação à
+#  plataforma. XGBoost, LightGBM, CatBoost e SHAP são opcionais para o
+#  qsar_leishmania.py (a família que faltar é pulada com aviso), mas
+#  estão aqui porque o painel completo de modelos os usa.
+# =====================================================================
+
+# --- Base numérica (tetos iguais aos da raiz; ver nota acima) --------
+openpyxl>=3.1,<4.0       # planilhas de docking (preparar_afinidades.py)
+numpy>=1.26,<2.0
+pandas>=2.0,<2.2
+scipy>=1.11,<2.0
+scikit-learn>=1.4,<2.0
+joblib>=1.3,<2.0
+matplotlib>=3.7,<4.0
+pillow>=10.0,<12.0       # pranchas de derivados (gerar_derivados_rl_*)
+
+# --- Quimioinformática -----------------------------------------------
+rdkit>=2023.9,<2026.1    # o sascorer vem no Contrib do próprio RDKit
+
+# --- ADMET: recompensa do RL e descritores do QSAR -------------------
+# Puxa Chemprop e o PyTorch. Os pesos (~2 GB) não vêm pelo pip: o
+# instalador da plataforma (python instalar.py) os baixa.
+admet-ai>=1.3,<2.0
+
+# --- Aprendizado por reforço / gerador de SMILES ---------------------
+# O PyTorch NÃO é exigido aqui, de propósito. Era `torch>=2.1,<3.0`, e
+# isso quebrava a instalação de quem já tinha o torch da GPU: com um
+# torchvision de madrugada (nightly, ex.: 0.27.0.dev20260407+cu128) já
+# instalado, que pede `torch==2.12.0.dev20260407` exato, o pip tentava
+# trocar o torch por uma versão estável e terminava em
+# "ResolutionImpossible". O admet-ai (acima) já declara o torch que ele
+# precisa; se houver um instalado que o satisfaça, o pip o reaproveita.
+#
+# Ordem correta de instalação:
+#
+#   1) torch + torchvision JUNTOS, do MESMO canal, escolhidos para a sua
+#      placa (placas Blackwell, RTX 50xx, exigem CUDA 12.8 ou superior):
+#
+#        pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+#
+#      (ou o par nightly, se for o que você já usa; sem GPU, o pip padrão
+#      instala a versão de CPU, mais lenta). Se já tem o par instalado e
+#      funcionando, pule este passo.
+#
+#   2) pip install -r tools/requirements.txt
+#
+# Se mesmo assim o pip tentar substituir o torch, instale o admet-ai sem
+# deixar que ele mexa nas dependências já resolvidas e depois o restante:
+#
+#        pip install --no-deps admet-ai
+#        pip install -r tools/requirements.txt
+#
+# (--no-deps pula também o chemprop; se faltar, `pip install chemprop`.)
+
+# --- QSAR: painel de classificadores e explicabilidade ---------------
+xgboost>=2.0,<4.0
+lightgbm>=4.0,<5.0
+catboost>=1.2,<2.0
+shap>=0.44,<1.0         # diagrama de enxame (beeswarm) do melhor modelo

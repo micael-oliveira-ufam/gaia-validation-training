@@ -1,0 +1,43 @@
+Lendo ADMET: /mnt/user-data/uploads/resultados_ADMET_196k_moleculas.csv
+   195,356 linhas, 113 colunas
+Lendo HTS:   data/qsar/leishmania_major_hts.csv.gz
+   195,355 linhas
+   1 linha(s) sem predição descartada(s)
+Juntadas: 195,355 moléculas | ativas 17,577 (9.0%) | inativas 177,778
+   1 coluna(s) duplicada(s) descartada(s): tpsa.1
+Parâmetros farmacocinéticos aproveitáveis: 50
+Esqueletos: 68,206 distintos (33 s); sem esqueleto (acíclicas ou inválidas): 361
+Teste com esqueleto presente no treino: por esqueleto 0.0% | aleatória 77.8%
+   LightGBM não instalado — família pulada (pip install lightgbm)
+   CatBoost não instalado — família pulada (pip install catboost)
+   Regressão logística [esqueleto] dobra 1/5: PR-AUC 0.2931 (1 s)
+   Regressão logística [esqueleto] dobra 2/5: PR-AUC 0.2824 (2 s)
+   Regressão logística [esqueleto] dobra 3/5: PR-AUC 0.2949 (2 s)
+   Regressão logística [esqueleto] dobra 4/5: PR-AUC 0.2699 (3 s)
+   Regressão logística [esqueleto] dobra 5/5: PR-AUC 0.2816 (4 s)
+== Regressão logística [esqueleto] PR-AUC 0.2837 | ROC-AUC 0.7829 | EF 1% 5.71
+   Extra trees [esqueleto] dobra 1/5: PR-AUC 0.3942 (66 s)
+   Extra trees [esqueleto] dobra 2/5: PR-AUC 0.3803 (132 s)
+   Extra trees [esqueleto] dobra 3/5: PR-AUC 0.3764 (198 s)
+   Extra trees [esqueleto] dobra 4/5: PR-AUC 0.3529 (262 s)
+   Extra trees [esqueleto] dobra 5/5: PR-AUC 0.3720 (325 s)
+== Extra trees [esqueleto] PR-AUC 0.3749 | ROC-AUC 0.8121 | EF 1% 8.45
+   Gradient boosting (hist) [esqueleto] dobra 1/5: PR-AUC 0.3635 (18 s)
+   Gradient boosting (hist) [esqueleto] dobra 2/5: PR-AUC 0.3536 (37 s)
+   Gradient boosting (hist) [esqueleto] dobra 3/5: PR-AUC 0.3491 (54 s)
+   Gradient boosting (hist) [esqueleto] dobra 4/5: PR-AUC 0.3207 (74 s)
+   Gradient boosting (hist) [esqueleto] dobra 5/5: PR-AUC 0.3439 (92 s)
+== Gradient boosting (hist) [esqueleto] PR-AUC 0.3447 | ROC-AUC 0.8019 | EF 1% 7.68
+   XGBoost [esqueleto] dobra 1/5: PR-AUC 0.3969 (12 s)
+   XGBoost [esqueleto] dobra 2/5: PR-AUC 0.3757 (24 s)
+   XGBoost [esqueleto] dobra 3/5: PR-AUC 0.3742 (36 s)
+   XGBoost [esqueleto] dobra 4/5: PR-AUC 0.3439 (48 s)
+   XGBoost [esqueleto] dobra 5/5: PR-AUC 0.3702 (59 s)
+== XGBoost [esqueleto] PR-AUC 0.3722 | ROC-AUC 0.8072 | EF 1% 8.46
+   Extra trees [aleatoria] dobra 1/5: PR-AUC 0.4407 (66 s)
+   Extra trees [aleatoria] dobra 2/5: PR-AUC 0.4254 (131 s)
+   Extra trees [aleatoria] dobra 3/5: PR-AUC 0.4496 (195 s)
+   Extra trees [aleatoria] dobra 4/5: PR-AUC 0.4373 (266 s)
+   Extra trees [aleatoria] dobra 5/5: PR-AUC 0.4244 (339 s)
+== Extra trees [aleatoria] PR-AUC 0.4353 | ROC-AUC 0.8367 | EF 1% 8.83
+Pronto.

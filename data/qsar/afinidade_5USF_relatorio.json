@@ -1,0 +1,144 @@
+{
+  "alvo": "tyrosyl-tRNA synthetase (Leishmania donovani)",
+  "receptor": "5USF",
+  "planilhas": [
+    {
+      "arquivo": "21acaca2-afinidades_triagem_40k_80k.xlsx",
+      "abas": [
+        "Melhor pose",
+        "Todas as poses"
+      ],
+      "layout": "melhor_pose",
+      "comentario": null,
+      "linhas_lidas": 39993,
+      "descartadas": {
+        "sem_smiles": 0,
+        "sem_afinidade": 0,
+        "estado_nao_pronto": 0
+      }
+    },
+    {
+      "arquivo": "36e8f554-afinidades_triagem_0k_20k.xlsx",
+      "abas": [
+        "afinidade_triagem_0k_20k_5USF"
+      ],
+      "layout": "triagem",
+      "comentario": [
+        "# triagem 4b5ba3ca",
+        "modo=docking",
+        "proteina=5USF",
+        "sitio=LaBOX (fator de escala 2)",
+        "gpu=nao",
+        "caixa=centro(-33.33,109.931,-26.06) tamanho(12.264,22.058,29.678)"
+      ],
+      "linhas_lidas": 19994,
+      "descartadas": {
+        "sem_smiles": 0,
+        "sem_afinidade": 0,
+        "estado_nao_pronto": 6
+      }
+    },
+    {
+      "arquivo": "39415af9-afinidades_triagem_120k_160k.xlsx",
+      "abas": [
+        "afinidades_triagem_5USF_120k_16"
+      ],
+      "layout": "triagem",
+      "comentario": [
+        "# triagem 5038dc72",
+        "modo=docking",
+        "proteina=5USF",
+        "sitio=LaBOX (fator de escala 2)",
+        "gpu=nao",
+        "caixa=centro(-33.33,109.931,-26.06) tamanho(12.264,22.058,29.678)"
+      ],
+      "linhas_lidas": 39991,
+      "descartadas": {
+        "sem_smiles": 0,
+        "sem_afinidade": 0,
+        "estado_nao_pronto": 10
+      }
+    },
+    {
+      "arquivo": "41d5648d-afinidades_triagem_160k_195k.xlsx",
+      "abas": [
+        "afinidades_triagem_160k_195k"
+      ],
+      "layout": "triagem",
+      "comentario": [
+        "# triagem 5cd3300b",
+        "modo=docking",
+        "proteina=5USF",
+        "sitio=LaBOX (fator de escala 2)",
+        "gpu=nao",
+        "caixa=centro(-33.33,109.931,-26.06) tamanho(12.264,22.058,29.678)"
+      ],
+      "linhas_lidas": 35343,
+      "descartadas": {
+        "sem_smiles": 0,
+        "sem_afinidade": 0,
+        "estado_nao_pronto": 14
+      }
+    },
+    {
+      "arquivo": "6894e32b-afinidades_triagem_80K_120k.xlsx",
+      "abas": [
+        "resultados_5USF_80K_120k_Leishm"
+      ],
+      "layout": "triagem",
+      "comentario": [
+        "# triagem 31124a66",
+        "modo=docking",
+        "proteina=5USF",
+        "sitio=LaBOX (fator de escala 2)",
+        "gpu=nao",
+        "caixa=centro(-33.33,109.931,-26.06) tamanho(12.264,22.058,29.678)"
+      ],
+      "linhas_lidas": 39987,
+      "descartadas": {
+        "sem_smiles": 0,
+        "sem_afinidade": 0,
+        "estado_nao_pronto": 14
+      }
+    },
+    {
+      "arquivo": "e6e8b274-afinidades_triagem_20k_40k.xlsx",
+      "abas": [
+        "Melhor pose",
+        "Todas as poses"
+      ],
+      "layout": "melhor_pose",
+      "comentario": null,
+      "linhas_lidas": 19251,
+      "descartadas": {
+        "sem_smiles": 0,
+        "sem_afinidade": 0,
+        "estado_nao_pronto": 0
+      }
+    }
+  ],
+  "linhas_lidas_total": 194559,
+  "smiles_invalidos_planilhas": 0,
+  "smiles_invalidos_hts": 0,
+  "duplicatas_removidas_nas_planilhas": 96,
+  "hts_moleculas": 195355,
+  "hts_linhas_com_composto_pai_repetido": 204,
+  "moleculas_com_docking": 194561,
+  "fracao_do_hts_com_docking": 0.9959,
+  "docking_sem_par_no_hts": 3,
+  "afinidade_positiva_invalida": 3,
+  "receptor_assumido_linhas": 19254,
+  "afinidade_valida_resumo": {
+    "n": 194558,
+    "media": -8.864,
+    "dp": 1.133,
+    "min": -13.16,
+    "p05": -10.629,
+    "mediana": -8.917,
+    "p95": -6.907,
+    "max": -2.842
+  },
+  "ativos_hts_com_docking": 17336,
+  "prevalencia_ativos_entre_docados": 0.0891,
+  "prevalencia_ativos_hts": 0.09
+}

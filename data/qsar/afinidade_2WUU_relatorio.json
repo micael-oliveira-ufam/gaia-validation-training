@@ -1,0 +1,103 @@
+{
+  "alvo": "N-miristoiltransferase (Leishmania donovani)",
+  "receptor": "2WUU",
+  "planilhas": [
+    {
+      "arquivo": "1771a765-triagem_2WUU_0k_20k_leishmania.csv",
+      "abas": null,
+      "layout": "triagem_csv",
+      "comentario": [
+        "# triagem 0ef4fbe5,modo=docking,proteina=2WUU,sitio=LaBOX (fator de escala 2),gpu=nao,\"caixa=centro(3.836,-13.945,18.369) tamanho(32.168,20.898,39.374)\""
+      ],
+      "estados": {
+        "erro": 7,
+        "pronto": 19994
+      },
+      "linhas_lidas": 19994,
+      "descartadas": {
+        "sem_smiles": 0,
+        "sem_afinidade": 0,
+        "estado_nao_pronto": 7
+      }
+    },
+    {
+      "arquivo": "655f1b6b-triagem_2WUU_153k_195k.csv",
+      "abas": null,
+      "layout": "triagem_csv",
+      "comentario": [
+        "# triagem 1b8c9d9c,modo=docking,proteina=2WUU,sitio=LaBOX (fator de escala 2),gpu=nao,\"caixa=centro(3.836,-13.945,18.369) tamanho(32.168,20.898,39.374)\""
+      ],
+      "estados": {
+        "pronto": 42340,
+        "erro": 17
+      },
+      "linhas_lidas": 42340,
+      "descartadas": {
+        "sem_smiles": 0,
+        "sem_afinidade": 0,
+        "estado_nao_pronto": 17
+      }
+    },
+    {
+      "arquivo": "bba66c4e-triagem_2WUU_20k_100k_leishmania.csv",
+      "abas": null,
+      "layout": "triagem_csv",
+      "comentario": [
+        "# triagem 9d718b15,modo=docking,proteina=2WUU,sitio=LaBOX (fator de escala 2),gpu=nao,\"caixa=centro(3.836,-13.945,18.369) tamanho(32.168,20.898,39.374)\""
+      ],
+      "estados": {
+        "pronto": 79984,
+        "erro": 17
+      },
+      "linhas_lidas": 79984,
+      "descartadas": {
+        "sem_smiles": 0,
+        "sem_afinidade": 0,
+        "estado_nao_pronto": 17
+      }
+    },
+    {
+      "arquivo": "da8bad40-triagem_2WUU_100k_153k.csv",
+      "abas": null,
+      "layout": "triagem_csv",
+      "comentario": [
+        "# triagem 54eeb460,modo=docking,proteina=2WUU,sitio=LaBOX (fator de escala 2),gpu=nao,\"caixa=centro(3.836,-13.945,18.369) tamanho(32.168,20.898,39.374)\""
+      ],
+      "estados": {
+        "pronto": 53888,
+        "erro": 17,
+        "esperando": 41452
+      },
+      "linhas_lidas": 53888,
+      "descartadas": {
+        "sem_smiles": 0,
+        "sem_afinidade": 0,
+        "estado_nao_pronto": 41469
+      }
+    }
+  ],
+  "linhas_lidas_total": 196206,
+  "smiles_invalidos_planilhas": 0,
+  "smiles_invalidos_hts": 0,
+  "duplicatas_removidas_nas_planilhas": 1002,
+  "hts_moleculas": 195355,
+  "hts_linhas_com_composto_pai_repetido": 204,
+  "moleculas_com_docking": 195305,
+  "fracao_do_hts_com_docking": 0.9997,
+  "docking_sem_par_no_hts": 0,
+  "afinidade_positiva_invalida": 0,
+  "receptor_assumido_linhas": 0,
+  "afinidade_valida_resumo": {
+    "n": 195305,
+    "media": -8.389,
+    "dp": 1.174,
+    "min": -14.11,
+    "p05": -10.27,
+    "mediana": -8.411,
+    "p95": -6.425,
+    "max": -2.683
+  },
+  "ativos_hts_com_docking": 17571,
+  "prevalencia_ativos_entre_docados": 0.09,
+  "prevalencia_ativos_hts": 0.09
+}
