@@ -24,3 +24,7 @@ affinity validation panel (`x-010.png`, labels in Portuguese). The panel is prod
 `tools/figuras_afinidade.py` (`--lang en` for English labels) from the out-of-fold files of the four trainings; the
 repository holds only the 5USF file, `docs/resultados_treino/afinidade/afinidade_oof.csv.gz`.
 The size-bin figure is produced by `tools/figuras_afinidade_tamanho.py`.
+
+## Update: Figures 1-3 (diagrams)
+
+Figures 1, 2 and 3 of the manuscript were composed in BioRender (biorender.com) from text and layout specified by the authors and are stored as `images/fig1_biorender.png`, `images/fig2_biorender.png` and `images/fig3_biorender.png` (2752 x 1536 px; Fig. 3 cropped). Figure 2 had a duplicated legend strip and a misdirected arrow removed by pixel editing. These three are not produced by the R scripts; the earlier R versions (`fig1_u.png`, `fig2_u.png`, `fig3.png`) remain for reference.
