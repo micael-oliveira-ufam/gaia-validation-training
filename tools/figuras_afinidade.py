@@ -38,15 +38,30 @@ RAIZ = Path(__file__).resolve().parents[1]
 RECEPTORES = ["5USF", "2WUU", "9N67", "4JZX"]
 # Paleta de poucos tons, distinguível em daltonismo (Okabe & Ito, 2008): azul = Vina, laranja = previsto.
 LIMITES = (-14.0, -2.0)
+# Textos da figura por idioma (--lang pt|en). O padrão continua português.
+TXT = {
+    "pt": {"xvina": "Energia do Vina (kcal/mol)", "yoof": "Prevista fora-da-dobra (kcal/mol)", "fora": "{} fora da janela",
+           "cb": "moléculas (log)", "x2": "Energia (kcal/mol)", "y2": "moléculas", "prev": "prevista", "dist": "Distribuição",
+           "x3": "Energia do Vina (mediana do decil)", "y3": "previsto − Vina (kcal/mol)", "res": "Resíduo por decil (mediana e quartis)",
+           "indisp": "dados indisponíveis: falta ", "so_modelo": "Só o modelo e as métricas existem (Spearman {:.3f}).", "e": " e ",
+           "sup": "Substituto de afinidade de docking: validação cruzada agrupada por arcabouço (previsão fora-da-dobra)",
+           "rod": "Previsão do que o AutoDock Vina daria, não afinidade experimental; validação interna, sem conjunto externo."},
+    "en": {"xvina": "Vina energy (kcal/mol)", "yoof": "Out-of-fold prediction (kcal/mol)", "fora": "{} outside the window",
+           "cb": "molecules (log)", "x2": "Energy (kcal/mol)", "y2": "molecules", "prev": "predicted", "dist": "Distribution",
+           "x3": "Vina energy (decile median)", "y3": "predicted − Vina (kcal/mol)", "res": "Residual by decile (median and quartiles)",
+           "indisp": "data unavailable: missing ", "so_modelo": "Only the model and its metrics exist (Spearman {:.3f}).", "e": " and ",
+           "sup": "Docking-affinity surrogate: scaffold-grouped cross-validation (out-of-fold prediction)",
+           "rod": "Prediction of what AutoDock Vina would give, not an experimental affinity; internal validation, no external set."},
+}
 COR_VINA, COR_PREV, COR_NEUTRA = "#0072B2", "#E69F00", "#555555"
 
 
-def _ler(receptor: str, oof_dir: Path):
+def _ler(receptor: str, oof_dir: Path, T: dict):
     arq_oof = oof_dir / f"resultados_afinidade_{receptor}" / "afinidade_oof.csv.gz"
     arq_tab = RAIZ / "data" / "qsar" / f"afinidade_{receptor}.csv.gz"
     if not arq_oof.is_file() or not arq_tab.is_file():
         faltam = [a.name for a in (arq_oof, arq_tab) if not a.is_file()]
-        return None, "dados indisponíveis: falta " + " e ".join(faltam)
+        return None, T["indisp"] + T["e"].join(faltam)
     tab = pd.read_csv(arq_tab)
     tab = tab[tab["afinidade_valida"] == 1].drop_duplicates("SMILES")[["SMILES", "afinidade_kcal_mol"]]
     oof = pd.read_csv(arq_oof)
@@ -57,8 +72,10 @@ def _ler(receptor: str, oof_dir: Path):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--oof-dir", type=Path, required=True)
+    ap.add_argument("--lang", choices=["pt", "en"], default="pt", help="idioma dos rótulos da figura")
     ap.add_argument("--saida", type=Path, default=RAIZ / "docs" / "validacao_afinidade")
     a = ap.parse_args()
+    T = TXT[a.lang]
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -70,7 +87,7 @@ def main() -> int:
     resumo = {}
     for i, rec in enumerate(RECEPTORES):
         meta = json.loads((RAIZ / "data" / "generative_rl" / "afinidade" / rec / "meta.json").read_text(encoding="utf-8"))
-        d, aviso = _ler(rec, a.oof_dir)
+        d, aviso = _ler(rec, a.oof_dir, T)
         ax1, ax2, ax3 = eixos[i]
         if d is None:
             for ax in eixos[i]:
@@ -79,7 +96,7 @@ def main() -> int:
             # inteira e abria um vazio nos painéis dos outros receptores.
             t1 = ax1.text(0, 0.6, f"{rec}: {aviso}", fontsize=11, color=COR_NEUTRA, transform=ax1.transAxes)
             t1.set_in_layout(False)
-            t2 = ax1.text(0, 0.35, f"Só o modelo e as métricas existem (Spearman {meta['metricas_cv_arcabouco']['spearman']:.3f}).",
+            t2 = ax1.text(0, 0.35, T["so_modelo"].format(meta["metricas_cv_arcabouco"]["spearman"]),
                           fontsize=9, color=COR_NEUTRA, transform=ax1.transAxes)
             t2.set_in_layout(False)
             resumo[rec] = {"disponivel": False, "motivo": aviso}
@@ -99,19 +116,19 @@ def main() -> int:
         h, xe, ye = np.histogram2d(d.vina, d.prev, bins=90, range=[lim, lim])
         hb = ax1.pcolormesh(xe, ye, np.where(h.T > 0, h.T, np.nan), cmap="Blues", norm=LogNorm(vmin=1, vmax=max(h.max(), 10)))
         ax1.plot(lim, lim, color=COR_NEUTRA, lw=1, ls="--")
-        ax1.set(xlim=lim, ylim=lim, xlabel="Energia do Vina (kcal/mol)", ylabel="Prevista fora-da-dobra (kcal/mol)")
-        ax1.text(0.02, 0.97, f"{fora} fora da janela" if fora else "", transform=ax1.transAxes, va="top", fontsize=8, color=COR_NEUTRA)
-        ax1.set_title(f"{rec}: n = {len(d):,}".replace(",", ".") + f"; Spearman {rho:.3f}; RMSE {rmse:.2f}", loc="left", fontsize=10)
+        ax1.set(xlim=lim, ylim=lim, xlabel=T["xvina"], ylabel=T["yoof"])
+        ax1.text(0.02, 0.97, T["fora"].format(fora) if fora else "", transform=ax1.transAxes, va="top", fontsize=8, color=COR_NEUTRA)
+        ax1.set_title(f"{rec}: n = {len(d):,}".replace(",", "." if a.lang == "pt" else ",") + f"; Spearman {rho:.3f}; RMSE {rmse:.2f}", loc="left", fontsize=10)
         # A barra de cores vai dentro do eixo: com ax=ax1 o matplotlib a deixava longe do gráfico
         # (o hexbin trava a caixa do eixo em proporção quadrada e sobra espaço na coluna).
         cax = ax1.inset_axes([0.93, 0.08, 0.025, 0.4])
-        fig.colorbar(hb, cax=cax).set_label("moléculas (log)", fontsize=8)
+        fig.colorbar(hb, cax=cax).set_label(T["cb"], fontsize=8)
         faixas = np.linspace(lim[0], lim[1], 60)
         ax2.hist(d.vina, bins=faixas, color=COR_VINA, alpha=0.55, label="Vina")
-        ax2.hist(d.prev, bins=faixas, histtype="step", color=COR_PREV, lw=1.6, label="prevista")
-        ax2.set(xlabel="Energia (kcal/mol)", ylabel="moléculas")
+        ax2.hist(d.prev, bins=faixas, histtype="step", color=COR_PREV, lw=1.6, label=T["prev"])
+        ax2.set(xlabel=T["x2"], ylabel=T["y2"])
         ax2.legend(frameon=False)
-        ax2.set_title("Distribuição", loc="left", fontsize=10)
+        ax2.set_title(T["dist"], loc="left", fontsize=10)
         # Resíduo por decil da energia observada: mostra o encolhimento para a média nas pontas.
         d = d.assign(faixa=pd.qcut(d.vina, 10, duplicates="drop"))
         # Laço explícito em vez de `groupby(...).apply(..., include_groups=False)`:
@@ -127,12 +144,12 @@ def main() -> int:
         ])
         ax3.axhline(0, color=COR_NEUTRA, lw=1, ls="--")
         ax3.errorbar(g.x, g.med, yerr=[g.med - g.q1, g.q3 - g.med], fmt="o-", color=COR_VINA, capsize=2, lw=1.2, ms=4)
-        ax3.set(xlabel="Energia do Vina (mediana do decil)", ylabel="previsto − Vina (kcal/mol)")
-        ax3.set_title("Resíduo por decil (mediana e quartis)", loc="left", fontsize=10)
+        ax3.set(xlabel=T["x3"], ylabel=T["y3"])
+        ax3.set_title(T["res"], loc="left", fontsize=10)
         resumo[rec] = {"disponivel": True, "n": int(len(d)), "spearman_oof": round(rho, 4),
                        "spearman_meta": round(rho_meta, 4), "rmse_oof": round(rmse, 3)}
-    fig.suptitle("Substituto de afinidade de docking: validação cruzada agrupada por arcabouço (previsão fora-da-dobra)", fontsize=12)
-    fig.supxlabel( "Previsão do que o AutoDock Vina daria, não afinidade experimental; validação interna, sem conjunto externo.",
+    fig.suptitle(T["sup"], fontsize=12)
+    fig.supxlabel(T["rod"],
                 fontsize=8, color=COR_NEUTRA)
     png = a.saida / "validacao_afinidade_painel.png"
     fig.savefig(png)
