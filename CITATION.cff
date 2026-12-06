@@ -4,7 +4,7 @@ title: "GAIA: plataforma de descoberta de fármacos para triterpenos antileishma
 version: "3.100.1"
 date-released: "2026-12-05"
 license: "Apache-2.0"
-repository-code: "https://github.com/REPLACE-OWNER/gaia-validation-training"
+repository-code: "https://github.com/micael-oliveira-ufam/gaia-validation-training"
 authors:
   - family-names: "Souza"
     given-names: "Douglas"
