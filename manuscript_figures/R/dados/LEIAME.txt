@@ -1,0 +1,2 @@
+Colocar aqui delta_cliff.csv (parameter,delta,ci_low,ci_high) e derivados_254.csv (id,route,mw,logp,p_active).
+Rodar: LC_ALL=C.UTF-8 Rscript fig_delta.R ; Rscript fig_scatter254.R
