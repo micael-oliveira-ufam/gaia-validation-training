@@ -28,3 +28,7 @@ The size-bin figure is produced by `tools/figuras_afinidade_tamanho.py`.
 ## Update: Figures 1-3 (diagrams)
 
 Figures 1, 2 and 3 of the manuscript were composed in BioRender (biorender.com) from text and layout specified by the authors and are stored as `images/fig1_biorender.png`, `images/fig2_biorender.png` and `images/fig3_biorender.png` (2752 x 1536 px; Fig. 3 cropped). Figure 1 (colour-icon version) had the Module 3 to Module 6 connector redrawn, and Figure 2 (colour-icon version) had a connector that wrongly started at the ranked derivatives removed, by pixel editing. These three are not produced by the R scripts; the earlier R versions (`fig1_u.png`, `fig2_u.png`, `fig3.png`) remain for reference.
+
+## Equations figure
+
+`images/fig_equations.png` summarises the five equations of the generator and ranking (Methods, "Ranking Functions"). It is drawn in Python/matplotlib by `R/fig_equations.py` (`python R/fig_equations.py out.png`); it does not use R or BioRender.
